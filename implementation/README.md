@@ -1,6 +1,6 @@
 # Implementation: CommerceAI Lab website
 
-A single-page web app with no build step. Open `website/index.html` in a browser, or visit the live site at https://hiral0308.github.io/CommerceAI-Lab/.
+A single-page web app with no build step. Open `website/index.html` in a browser, or visit the live site at https://hiral0308.github.io/CommerceAI-Lab/implementation/website/
 
 ## Sections
 

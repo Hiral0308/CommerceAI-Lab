@@ -4,8 +4,8 @@
 
 AICW Fellowship Project (Phase 1, 2026) by Hiral Nayan Patel, Faculty of Commerce, The Maharaja Sayajirao University of Baroda
 
-**Live website:** https://hiral0308.github.io/CommerceAI-Lab/
-**Demo video (narrated by Hiral):** [documentation/demo-video.mp4](documentation/demo-video.mp4)
+**Live website:** https://hiral0308.github.io/CommerceAI-Lab/implementation/website/
+**Demo video:** embedded in the project presentation ([presentation.pptx](presentation.pptx), slide 10)
 
 ![CommerceAI Lab dashboard](screenshots/09-dashboard.png)
 
@@ -54,31 +54,25 @@ Build and pilot a free, AI-enabled platform that teaches commerce students an in
 
 ## How to view or use the project
 
-1. **Online:** open https://hiral0308.github.io/CommerceAI-Lab/.
+1. **Online:** open https://hiral0308.github.io/CommerceAI-Lab/implementation/website/
 2. **Offline:** download this repository (Code → Download ZIP), unzip it, and open `implementation/website/index.html` in Chrome, Edge, Firefox or Safari.
 3. Start a lesson from **Courses**, or open **Dashboard Builder** and click a sample dataset. You can also drop in a file from `implementation/sample-data/`.
 4. **Install as an app:** in Chrome or Edge, click **Install app** in the menu bar (or the install icon in the address bar). The site then opens in its own window like a desktop or phone app.
 5. The AI tutor and AI summary need an internet connection. On GitHub Pages they also need a free Gemini API key, which is pasted into the page and never saved. Everything else works without one.
-
-See [documentation/user-guide.pdf](documentation/user-guide.pdf) for a step-by-step guide.
 
 ## Repository structure
 
 ```
 CommerceAI-Lab/
 ├── README.md
-├── index.html                    (opens the website on GitHub Pages)
-├── project-report.pdf            (AICW project report)
-├── presentation.pptx / .pdf      (AICW project presentation)
-├── project-synopsis.pdf          (AICW project synopsis)
-├── implementation/
-│   ├── website/                  (the website: index.html, app manifest, icons, vendor/)
-│   ├── sample-data/              (test CSV and Excel files)
+├── project-report.pdf        (Project Report)
+├── presentation.pptx         (Project PPT, with the demo video on slide 10)
+├── project-synopsis.pdf      (Project Synopsis)
+├── implementation/           (Project Implementation)
+│   ├── website/              (the CommerceAI Lab website)
+│   ├── sample-data/          (test CSV and Excel files)
 │   └── README.md
-├── screenshots/                  (16 screenshots of the working website)
-└── documentation/
-    ├── user-guide.pdf
-    └── demo-video.mp4            (narrated demo)
+└── screenshots/              (Project Snapshots / Screenshots)
 ```
 
 ## SDG alignment
