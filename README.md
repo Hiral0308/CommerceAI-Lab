@@ -5,7 +5,7 @@
 AICW Fellowship Project (Phase 1, 2026) by Hiral Nayan Patel, Faculty of Commerce, The Maharaja Sayajirao University of Baroda
 
 **Live website:** https://hiral0308.github.io/CommerceAI-Lab/
-**Demo video (narrated by Hiral):** [documentation/demo-video.mp4](documentation/demo-video.mp4) | [Dashboard Builder demo (silent)](documentation/dashboard-builder-demo.mp4)
+**Demo video (narrated by Hiral):** [documentation/demo-video.mp4](documentation/demo-video.mp4)
 
 ![CommerceAI Lab dashboard](screenshots/09-dashboard.png)
 
@@ -78,11 +78,7 @@ CommerceAI-Lab/
 ├── screenshots/                  (16 screenshots of the working website)
 └── documentation/
     ├── user-guide.pdf
-    ├── demo-video.mp4            (narrated website tour)
-    ├── dashboard-builder-demo.mp4
-    ├── voiceover-script.md
-    ├── dfd-level-0.png
-    └── dfd-level-1.png
+    └── demo-video.mp4            (narrated demo)
 ```
 
 ## SDG alignment
