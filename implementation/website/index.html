@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceAI Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e5a4e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --page:#edf1ef; --surface:#ffffff; --surface-2:#f6f8f7;
+  --ink:#17233a; --ink-2:#56627a; --ink-3:#8a94a6;
+  --rule:#d9e0dd; --grid:#e7ecea;
+  --brand:#0e5a4e; --brand-ink:#ffffff; --brand-soft:#dcece8;
+  --margin-red:#d64545; --ledger-line:#c9dbe8;
+  --series-1:#257de0; --series-2:#f47230;
+  --good:#0a7a33; --bad:#c23b3b;
+  --radius-lg:14px; --radius-sm:8px;
+  --font-head:"Bitter", Georgia, serif;
+  --font-body:"Fira Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --page:#121816; --surface:#1b2321; --surface-2:#222b29;
+    --ink:#e9eeec; --ink-2:#a8b3b0; --ink-3:#7b8784;
+    --rule:#2f3a37; --grid:#2a3432;
+    --brand:#3fae98; --brand-ink:#0d1614; --brand-soft:#1f3a35;
+    --margin-red:#e46a6a; --ledger-line:#2c3d4a;
+    --series-1:#338ced; --series-2:#e76624;
+    --good:#43c06a; --bad:#eb6263;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:15px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--series-1);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* header */
+header.top{background:var(--brand);color:var(--brand-ink)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:18px}
+.logo svg{flex:none}
+.logo small{display:block;font:400 12.5px/1.2 var(--font-body);opacity:.85}
+header.top nav{display:flex;gap:6px;flex-wrap:wrap}
+header.top nav a{color:inherit;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:999px;opacity:.85}
+header.top nav a[aria-current]{background:rgba(255,255,255,.16);opacity:1}
+
+h1,h2,h3{font-family:var(--font-head);font-weight:700;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.01em}
+h2{font-size:19px}
+h3{font-size:16px}
+p{margin:0}
+.muted{color:var(--ink-2)}
+
+/* step 1: ledger */
+.intro{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding:48px 0 40px}
+.intro p.lead{font-size:17px;color:var(--ink-2);margin-top:14px;max-width:46ch}
+.intro ul.how{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.intro ul.how li{display:flex;gap:12px;align-items:flex-start;color:var(--ink-2)}
+.intro ul.how b{color:var(--ink);font-weight:600}
+.stepnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:13px}
+
+.ledger{position:relative;background:var(--surface);border-radius:var(--radius-lg);padding:34px 28px 26px 70px;box-shadow:0 1px 0 var(--rule),0 18px 40px -24px rgba(14,90,78,.45);
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--ledger-line) 31px,var(--ledger-line) 32px);background-position:0 18px}
+.ledger::before{content:"";position:absolute;top:0;bottom:0;left:50px;border-left:2px solid var(--margin-red);opacity:.7}
+.ledger::after{content:"";position:absolute;top:0;bottom:0;left:55px;border-left:1px solid var(--margin-red);opacity:.45}
+.drop{border:2px dashed var(--ink-3);border-radius:var(--radius-sm);padding:26px 18px;text-align:center;background:color-mix(in srgb,var(--surface) 88%,transparent);transition:border-color .15s,background .15s;cursor:pointer}
+.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop strong{display:block;font-family:var(--font-head);font-size:18px;margin:6px 0 4px}
+.drop .small{font-size:13px;color:var(--ink-2)}
+.samples{margin-top:22px}
+.samples h3{font-family:var(--font-body);font-weight:600;font-size:14px;color:var(--ink-2);margin-bottom:8px}
+.sample-list{display:grid;gap:8px}
+.sample{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:10px 14px;cursor:pointer}
+.sample:hover{border-color:var(--brand)}
+.sample span{font-size:13px;color:var(--ink-2)}
+.err{margin-top:12px;color:var(--bad);font-size:14px;min-height:1em}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.btn.primary:hover{filter:brightness(1.08)}
+
+/* dashboard */
+#dash{display:none;padding:26px 0 60px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.dash-head .actions{display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:18px 20px}
+.mapping{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end}
+.field{display:grid;gap:4px;min-width:150px}
+.field label{font-size:12.5px;color:var(--ink-2);font-weight:500}
+.field select{background:var(--surface-2);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:7px 10px}
+.mapping .hint{flex-basis:100%;font-size:13px;color:var(--ink-2)}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end;margin:14px 0}
+.filters .field{min-width:130px}
+.chip{font-size:12.5px;color:var(--ink-2)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:16px 18px}
+.kpi .label{font-size:13px;color:var(--ink-2)}
+.kpi .value{font-family:var(--font-head);font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:13px;color:var(--ink-2);margin-top:2px}
+.up{color:var(--good)} .down{color:var(--bad)}
+
+.grid2>*,.grid2b>*{min-width:0}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:12px}
+.grid2b{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.chart-title .muted{font-size:13px}
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font-body);fill:var(--ink-2);font-size:12px}
+.chart .val{fill:var(--ink);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translate(-50%,-115%);opacity:0;transition:opacity .08s;z-index:3}
+.tip b{font-weight:600}
+
+.insights ol{margin:10px 0 0;padding-left:20px;display:grid;gap:9px}
+.insights li::marker{color:var(--brand);font-weight:700}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.ai-row input{flex:1;min-width:180px;border:1px solid var(--rule);border-radius:999px;padding:7px 14px;background:var(--surface-2)}
+.ai-out{margin-top:10px;font-size:14px;color:var(--ink-2);white-space:pre-wrap}
+.note{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+
+.excel ol>li{min-width:0}
+.excel ol{margin:10px 0 0;padding-left:20px;display:grid;gap:10px}
+code.f{display:block;margin-top:4px;background:var(--surface-2);border:1px solid var(--rule);border-left:3px solid var(--good);border-radius:6px;padding:6px 10px;font:13px/1.4 "DejaVu Sans Mono",Consolas,monospace;overflow-x:auto;white-space:pre}
+
+table.data{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+table.data th,table.data td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--grid)}
+table.data th{color:var(--ink-2);font-weight:500;background:var(--surface-2);position:sticky;top:0}
+table.data td.num,table.data th.num{text-align:right}
+.table-wrap{max-height:320px;overflow:auto;border:1px solid var(--rule);border-radius:var(--radius-sm);margin-top:10px}
+details summary{cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:16px}
+
+footer{padding:24px 0 40px;color:var(--ink-3);font-size:13px}
+
+@media (max-width:900px){
+  .intro{grid-template-columns:1fr;gap:26px;padding-top:28px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2,.grid2b{grid-template-columns:1fr}
+  header.top nav{display:none}
+}
+@media print{
+  body{background:#fff}
+  header.top,.dash-head .actions,.mapping,.filters,.ai-row,footer,#intro{display:none!important}
+  .panel,.kpi{break-inside:avoid;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- platform (learning hub) ---------- */
+a.btn{text-decoration:none;color:var(--ink)}
+a.btn.primary{color:var(--brand-ink)}
+header.top nav a{cursor:pointer}
+.view{display:none}
+.view.on{display:block}
+.hub{padding:34px 0 60px}
+.hub-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hub-head p{max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:17px}
+.card .muted{font-size:14px}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:6px}
+.bar{height:8px;border-radius:99px;background:var(--grid);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.pill.grey{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--rule)}
+.tag{font-size:12.5px;color:var(--ink-2)}
+
+/* home */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:stretch;padding:40px 0 26px}
+.hero h1{font-size:clamp(30px,4.2vw,44px)}
+.hero .lead{font-size:17px;color:var(--ink-2);margin:14px 0 20px;max-width:52ch}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.continue{background:var(--brand);color:var(--brand-ink);border-radius:var(--radius-lg);padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.continue .k{font-size:13px;opacity:.85}
+.continue h2{font-size:22px}
+.continue .bar{background:rgba(255,255,255,.22)}.continue .bar>i{background:#fff}
+.continue .btn{align-self:flex-start;background:#fff;color:#0e5a4e;border-color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 26px}
+.paths h2{margin:6px 0 12px}
+
+/* lessons */
+.module{margin-bottom:22px}
+.module-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.lesson-list{display:grid;gap:8px}
+.lrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-sm);padding:11px 14px;cursor:pointer;text-align:left;width:100%}
+.lrow:hover{border-color:var(--brand)}
+.tick{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--ink-3);display:grid;place-items:center;font-size:13px;color:#fff}
+.tick.done{background:var(--brand);border-color:var(--brand)}
+.lrow .t{flex:1;font-weight:500}
+.lesson{max-width:760px}
+.lesson h1{font-size:30px;margin:6px 0 14px}
+.lesson p{margin-bottom:12px;font-size:16px}
+.lesson h3{margin:18px 0 8px}
+.lesson ul{margin:0 0 12px;padding-left:20px;display:grid;gap:6px}
+.box{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:16px 18px;margin:14px 0}
+.box.try{background:var(--brand-soft);border-color:transparent}
+.promptbox{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.promptbox q{quotes:none;font-style:italic}
+.lesson-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.back{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;padding:0}
+
+/* prompts */
+.filters-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chipbtn{border:1px solid var(--rule);background:var(--surface);border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px}
+.chipbtn[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.search{flex:1;min-width:200px;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;background:var(--surface)}
+.pcard .ptext{font-size:14.5px;background:var(--surface-2);border-radius:8px;padding:10px 12px;border:1px solid var(--rule)}
+.pcard .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+
+/* quizzes */
+.q{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:16px 18px;margin-bottom:12px}
+.q legend{font-weight:600;margin-bottom:8px;padding:0}
+.q fieldset{border:0;margin:0;padding:0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.opt:hover{background:var(--surface-2)}
+.opt.right{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:var(--good)}
+.opt.wrong{background:color-mix(in srgb,var(--bad) 12%,transparent);border-color:var(--bad)}
+.explain{font-size:14px;color:var(--ink-2);margin-top:8px}
+.score{font-family:var(--font-head);font-size:40px;font-weight:700;color:var(--brand)}
+
+/* projects */
+.steps{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.steps label{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer}
+.steps input{margin-top:3px;width:17px;height:17px;accent-color:var(--brand)}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.badge{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);padding:16px;text-align:center;display:grid;gap:6px;justify-items:center}
+.badge .medal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff}
+.badge.locked .medal{background:var(--surface-2);color:var(--ink-3);border:2px dashed var(--rule)}
+.badge.locked h3{color:var(--ink-2)}
+.badge .muted{font-size:13px}
+
+/* progress */
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 52px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--grid);font-size:14.5px}
+.mrow:last-child{border-bottom:0}
+.mrow b{text-align:right;font-variant-numeric:tabular-nums}
+.name-in{border:1px solid var(--rule);border-radius:var(--radius-sm);padding:8px 12px;background:var(--surface-2);min-width:220px}
+pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;font:12.5px/1.45 "DejaVu Sans Mono",Consolas,monospace;overflow-x:auto;white-space:pre}
+
+/* tutor */
+.chat{background:var(--surface);border:1px solid var(--rule);border-radius:var(--radius-lg);display:flex;flex-direction:column;height:min(64vh,620px)}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;font-size:15px;line-height:1.5}
+.msg.me{align-self:flex-end;background:var(--brand);color:var(--brand-ink);border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:var(--surface-2);border:1px solid var(--rule);border-bottom-left-radius:4px}
+.chat form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--rule)}
+.chat textarea{flex:1;resize:none;border:1px solid var(--rule);border-radius:12px;padding:9px 12px;background:var(--surface-2);min-height:44px;font:inherit}
+.starters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.keyrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.keyrow input{flex:1;min-width:220px;border:1px solid var(--rule);border-radius:99px;padding:7px 14px;background:var(--surface-2)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:12px;font-weight:500;z-index:50;transition:opacity .2s,transform .2s;pointer-events:none;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  .hero,.prog-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  header.top nav{display:flex;overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+  header.top .wrap{flex-wrap:wrap}
+  header.top nav a{flex:none}
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21V14M13 21V9M18 21V16M23 21V11" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <a href="#home" style="color:inherit;text-decoration:none">CommerceAI Lab<small>Learn. Practise. Analyse.</small></a>
+    </div>
+    <nav aria-label="Platform sections">
+      <a href="#home">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#prompts">AI shortcuts</a>
+      <a href="#tutor">AI tutor</a>
+      <a href="#quizzes">Quizzes</a>
+      <a href="#projects">Projects</a>
+      <a href="#progress">My progress</a>
+      <a href="#dashboard">Dashboard Builder</a>
+      <button id="installBtn" class="btn" hidden style="background:#fff;color:#0e5a4e;border-color:#fff;padding:5px 12px">Install app</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div>
+        <h1>Learn Excel, AI and Canva the way commerce work actually uses them</h1>
+        <p class="lead">Short lessons built on sales registers, expense books and budgets. Practise with an AI tutor, test yourself, earn badges, and turn any spreadsheet into a dashboard.</p>
+        <div class="cta">
+          <a class="btn primary" href="#courses">Start learning</a>
+          <a class="btn" href="#dashboard">Build a dashboard</a>
+        </div>
+      </div>
+      <div class="continue" id="continueCard"></div>
+    </div>
+    <div class="stats" id="homeStats"></div>
+    <div class="paths">
+      <h2>Everything in one place</h2>
+      <div class="cards" id="homeCards"></div>
+    </div>
+  </section>
+
+  <section class="view hub" id="v-courses">
+    <div id="coursesBody"></div>
+  </section>
+
+  <section class="view hub" id="v-prompts">
+    <div class="hub-head">
+      <div><h1>AI shortcuts</h1><p class="muted">Ready-to-use prompts for commerce tasks. Copy one into ChatGPT, Copilot or the AI tutor, try it on your own data, then mark it as learned.</p></div>
+      <span class="pill" id="promptCount"></span>
+    </div>
+    <div class="filters-row">
+      <input class="search" id="promptSearch" type="search" placeholder="Search prompts" aria-label="Search prompts">
+      <div id="promptCats" class="filters-row" style="margin:0"></div>
+    </div>
+    <div class="cards" id="promptList"></div>
+  </section>
+
+  <section class="view hub" id="v-quizzes">
+    <div id="quizBody"></div>
+  </section>
+
+  <section class="view hub" id="v-projects">
+    <div class="hub-head">
+      <div><h1>Mini projects</h1><p class="muted">Real tasks a commerce student or small business faces. Tick each step as you go; the project completes when every step is done.</p></div>
+    </div>
+    <div class="cards" id="projectList"></div>
+  </section>
+
+  <section class="view hub" id="v-progress">
+    <div class="hub-head">
+      <div><h1>My progress</h1><p class="muted">Your progress is saved in this browser. Enter your name so your faculty mentor can recognise your progress record.</p></div>
+      <div class="field"><label for="stuName">Your name</label><input id="stuName" class="name-in" autocomplete="name" placeholder="e.g. Hiral Patel"></div>
+    </div>
+    <div class="stats" id="progStats"></div>
+    <div class="prog-grid">
+      <div class="panel"><h2>Courses</h2><div id="progModules" style="margin-top:8px"></div></div>
+      <div class="panel"><h2>Quiz scores</h2><div id="progQuiz" style="margin-top:8px"></div></div>
+    </div>
+    <div class="panel" style="margin-bottom:12px"><h2 style="margin-bottom:12px">Badges</h2><div class="badges" id="badgeGrid"></div></div>
+    <div class="panel">
+      <h2>Share with your faculty mentor</h2>
+      <p class="muted" style="font-size:14px;margin:6px 0 10px">Your mentor combines these rows from every student in a Power BI dashboard to see completion rates, average scores and where students get stuck. Copy your row or download it as a CSV file and submit it when asked.</p>
+      <pre class="csv" id="progCsv"></pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn" id="copyCsv">Copy progress row</button>
+        <button class="btn" id="dlCsv">Download progress (CSV)</button>
+        <button class="btn" id="resetProg" style="margin-left:auto">Reset my progress</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view hub" id="v-tutor">
+    <div class="hub-head">
+      <div><h1>AI tutor</h1><p class="muted">Ask about Excel formulas, PivotTables, prompting, Canva layouts or commerce concepts. The tutor explains step by step; always test its answer on your data.</p></div>
+    </div>
+    <div class="starters" id="starters"></div>
+    <div class="chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <form id="chatForm">
+        <textarea id="chatIn" rows="1" placeholder="Ask a question, e.g. why does my SUMIFS return 0?" aria-label="Your question"></textarea>
+        <button class="btn primary" type="submit" id="chatSend">Ask</button>
+      </form>
+    </div>
+    <div id="tutorKey" class="keyrow" hidden>
+      <input id="tutorKeyIn" type="password" placeholder="Gemini API key (only needed outside Claude)" aria-label="Gemini API key" autocomplete="off">
+      <span class="tag">Kept in memory only, never saved.</span>
+    </div>
+  </section>
+
+  <section class="view" id="v-dashboard">
+  <!-- STEP 1 -->
+  <section id="intro" class="intro">
+    <div>
+      <h1>Turn a spreadsheet into a dashboard in one step</h1>
+      <p class="lead">Upload your sales, expense or budget data. You get charts, filters and plain-English findings, plus the Excel formulas to rebuild every number yourself. No Power BI needed.</p>
+      <ul class="how">
+        <li><span class="stepnum">1</span><span><b>Add your data.</b> A CSV or Excel file with a date column and an amount column.</span></li>
+        <li><span class="stepnum">2</span><span><b>Check the columns.</b> The builder guesses which column is which; change any guess in one click.</span></li>
+        <li><span class="stepnum">3</span><span><b>Read and share.</b> Filter, read the findings, then save the dashboard as a PDF.</span></li>
+      </ul>
+    </div>
+    <div class="ledger">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV or Excel file">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+        <strong>Drop a file here or choose one</strong>
+        <div class="small">CSV, XLSX or XLS. Your file stays in this browser and is never uploaded.</div>
+        <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv" hidden>
+      </div>
+      <div class="samples">
+        <h3>No data to hand? Try a sample</h3>
+        <div class="sample-list">
+          <button class="sample" data-sample="sales">Sales register, FY 2025-26 <span>1,200 invoices</span></button>
+          <button class="sample" data-sample="expenses">Business expense book <span>12 months</span></button>
+          <button class="sample" data-sample="fees">Student club budget vs spend <span>Budget and actuals</span></button>
+        </div>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2+3 -->
+  <section id="dash" aria-live="polite">
+    <div class="dash-head">
+      <div>
+        <h1 id="dsTitle" style="font-size:28px">Dashboard</h1>
+        <p class="muted" id="dsMeta"></p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btnCsv">Download summary (CSV)</button>
+        <button class="btn" id="btnPrint">Save as PDF</button>
+        <button class="btn primary" id="btnNew">Use different data</button>
+      </div>
+    </div>
+
+    <div class="panel mapping" id="mapping">
+      <div class="field"><label for="mDate">Date column</label><select id="mDate"></select></div>
+      <div class="field"><label for="mVal">Amount column</label><select id="mVal"></select></div>
+      <div class="field"><label for="mCat">Group by</label><select id="mCat"></select></div>
+      <div class="field"><label for="mCat2">Then by</label><select id="mCat2"></select></div>
+      <p class="hint">The builder picked these columns automatically. Change any of them and the dashboard updates.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="field"><label for="fFrom">From month</label><select id="fFrom"></select></div>
+      <div class="field"><label for="fTo">To month</label><select id="fTo"></select></div>
+      <div class="field"><label for="fCat" id="fCatL">Filter</label><select id="fCat"></select></div>
+      <div class="field"><label for="fCat2" id="fCat2L">Filter</label><select id="fCat2"></select></div>
+      <span class="chip" id="rowsShown"></span>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <div class="panel">
+        <div class="chart-title"><h2 id="tTrend">Monthly trend</h2><span class="muted">Hover for values</span></div>
+        <div class="chart" id="cTrend"></div>
+      </div>
+      <div class="panel insights" id="insights">
+        <h2>What the numbers say</h2>
+        <ol id="insightList"></ol>
+        <p class="note">Auto-insights are calculated in your browser from the filtered data. Check them against the table before you use them.</p>
+        <div class="ai-row">
+          <input id="aiKey" type="password" placeholder="Gemini API key (needed outside Claude)" aria-label="Gemini API key (optional)" autocomplete="off">
+          <button class="btn" id="btnAi">Write AI summary</button>
+        </div>
+        <div class="ai-out" id="aiOut"></div>
+      </div>
+    </div>
+
+    <div class="grid2b">
+      <div class="panel"><div class="chart-title"><h2 id="tCat">By category</h2><span class="muted" id="sCat"></span></div><div class="chart" id="cCat"></div></div>
+      <div class="panel"><div class="chart-title"><h2 id="tCat2">By second group</h2><span class="muted" id="sCat2"></span></div><div class="chart" id="cCat2"></div></div>
+    </div>
+
+    <div class="grid2b">
+      <div class="panel excel">
+        <h2>Rebuild this in Excel</h2>
+        <p class="muted" style="font-size:14px;margin-top:4px">Each number above has a formula behind it. Practise these on your own copy of the data.</p>
+        <ol id="excelSteps"></ol>
+      </div>
+      <div class="panel">
+        <details open>
+          <summary>Data table</summary>
+          <p class="muted" style="font-size:13px;margin-top:4px" id="tableNote"></p>
+          <div class="table-wrap"><table class="data" id="table"></table></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer class="wrap">CommerceAI Lab prototype. Built for B.Com students at the Faculty of Commerce, The Maharaja Sayajirao University of Baroda. Sample data is synthetic.</footer>
+
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+/* ---------- formatting ---------- */
+const inr = new Intl.NumberFormat("en-IN",{maximumFractionDigits:0});
+function money(v, cur){
+  const s = cur ? "₹" : "";
+  const a = Math.abs(v), sign = v<0?"-":"";
+  if(a>=1e7) return sign+s+(a/1e7).toFixed(2)+" Cr";
+  if(a>=1e5) return sign+s+(a/1e5).toFixed(2)+" L";
+  return sign+s+inr.format(a);
+}
+function moneyShort(v,cur){
+  const s = cur ? "₹" : "", a=Math.abs(v), sign=v<0?"-":"";
+  if(a>=1e7) return sign+s+(a/1e7).toFixed(1)+"Cr";
+  if(a>=1e5) return sign+s+(a/1e5).toFixed(1)+"L";
+  if(a>=1e3) return sign+s+(a/1e3).toFixed(0)+"k";
+  return sign+s+Math.round(a);
+}
+const pct = v => (v>0?"+":"")+(v*100).toFixed(1)+"%";
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mKey = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const mLabel = k => { const [y,m]=k.split("-"); return MONTHS[+m-1]+" "+y.slice(2); };
+
+/* ---------- CSV parsing ---------- */
+function parseCSV(text){
+  text = text.replace(/^﻿/,"");
+  const first = text.split(/\r?\n/)[0]||"";
+  const delim = [",",";","\t"].map(d=>[d,first.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[]; let row=[], f="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c==='"') q=true;
+    else if(c===delim){ row.push(f); f=""; }
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&text[i+1]==="\n") i++; row.push(f); rows.push(row); row=[]; f=""; }
+    else f+=c;
+  }
+  if(f!==""||row.length){ row.push(f); rows.push(row); }
+  const clean = rows.filter(r=>r.some(x=>x.trim()!==""));
+  if(clean.length<2) throw new Error("The file needs a header row and at least one row of data.");
+  const head = clean[0].map((h,i)=>h.trim()||("Column "+(i+1)));
+  return clean.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]??"").trim()])));
+}
+
+/* ---------- value parsing ---------- */
+function toNum(v){
+  if(typeof v==="number") return isFinite(v)?v:NaN;
+  if(v==null) return NaN;
+  let s=String(v).trim(); if(!s) return NaN;
+  let neg=false;
+  if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}
+  s=s.replace(/[₹$€£,\s]|Rs\.?|INR/gi,"");
+  if(s.endsWith("-")){neg=true;s=s.slice(0,-1);}
+  if(!/^-?\d*\.?\d+$/.test(s)) return NaN;
+  const n=parseFloat(s); return neg?-n:n;
+}
+function toDate(v){
+  if(v instanceof Date) return isNaN(v)?null:v;
+  if(typeof v==="number"){ if(v>20000&&v<80000) return new Date(Math.round((v-25569)*864e5)); return null; }
+  const s=String(v||"").trim(); if(!s) return null;
+  let m;
+  if((m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/))) return mk(+m[1],+m[2],+m[3]);
+  if((m=s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/))){ let y=+m[3]; if(y<100) y+=2000; return +m[2]>12 ? mk(y,+m[1],+m[2]) : mk(y,+m[2],+m[1]); }
+  if((m=s.match(/^(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{2,4})/))){ const mi=MONTHS.findIndex(x=>x.toLowerCase()===m[2].toLowerCase()); let y=+m[3]; if(y<100)y+=2000; if(mi>=0) return mk(y,mi+1,+m[1]); }
+  if((m=s.match(/^([A-Za-z]{3})[A-Za-z]*[-\s,]+(\d{2,4})$/))){ const mi=MONTHS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()); let y=+m[2]; if(y<100)y+=2000; if(mi>=0) return mk(y,mi+1,1); }
+  if(/^\d{5}$/.test(s)) return toDate(+s);
+  return null;
+  function mk(y,mo,d){ const dt=new Date(y,mo-1,d); return (dt.getMonth()===mo-1)?dt:null; }
+}
+
+/* ---------- column detection ---------- */
+function profile(rows){
+  const cols=Object.keys(rows[0]);
+  const sample=rows.slice(0,400);
+  return cols.map(c=>{
+    const vals=sample.map(r=>r[c]).filter(v=>v!==""&&v!=null);
+    const n=vals.length||1;
+    const numShare=vals.filter(v=>!isNaN(toNum(v))).length/n;
+    const dateShare=vals.filter(v=>toDate(v)&&!(typeof v==="number"&&v<20000)&&!/^\d{1,4}(\.\d+)?$/.test(String(v).trim()) || (typeof v==="number"&&v>20000&&v<80000&&/date|day|month/i.test(c))).length/n;
+    const uniq=new Set(rows.map(r=>r[c])).size;
+    let type="text";
+    if(dateShare>=.8) type="date";
+    else if(numShare>=.9) type="number";
+    else if(uniq>=2 && uniq<=40) type="category";
+    return {name:c,type,uniq};
+  });
+}
+function guess(prof, rows){
+  const by=t=>prof.filter(p=>p.type===t);
+  const dates=by("date"), nums=by("number"), cats=by("category");
+  const date=(dates.find(p=>/date|month|day|period/i.test(p.name))||dates[0]||{}).name||"";
+  const idLike=p=>/(^|\s)(id|no|number|code|invoice|bill|qty|units|quantity|rate|year)(\s|$|\.)/i.test(p.name);
+  const preferred=/amount|sales|revenue|total|value|expense|spend|actual|net|paid/i;
+  let val=(nums.find(p=>preferred.test(p.name)&&!idLike(p)) || nums.filter(p=>!idLike(p)).sort((a,b)=>sum(rows,b.name)-sum(rows,a.name))[0] || nums[0] || {}).name || "";
+  const catsSorted=cats.filter(p=>p.name!==date).sort((a,b)=>a.uniq-b.uniq);
+  const pref2=/category|product|item|head|type|region|zone|city|branch|mode|segment|channel/i;
+  const cOrder=[...catsSorted.filter(p=>pref2.test(p.name)), ...catsSorted.filter(p=>!pref2.test(p.name))];
+  // put the one with more distinct values first (more interesting as main group)
+  const top2=cOrder.slice(0,2).sort((a,b)=>b.uniq-a.uniq);
+  return {date,val,cat:(top2[0]||{}).name||"",cat2:(top2[1]||{}).name||""};
+}
+const sum=(rows,c)=>rows.reduce((s,r)=>{const n=toNum(r[c]);return s+(isNaN(n)?0:Math.abs(n));},0);
+
+/* ---------- sample data ---------- */
+function rng(seed){ return ()=>{ seed=(seed*1664525+1013904223)%4294967296; return seed/4294967296; }; }
+function iso(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+const SAMPLES={
+  sales(){
+    const r=rng(7), out=[];
+    const prods=[["Notebooks",120],["Printer paper",340],["Ball pens (box)",95],["Files & folders",60],["Calculators",650],["Desk organisers",420]];
+    const regions=["Vadodara","Ahmedabad","Surat","Rajkot"]; const rw=[.36,.29,.22,.13];
+    const season=[1.0,0.9,0.95,0.85,0.8,1.05,1.25,1.4,1.1,0.95,1.0,1.3]; // Apr..Mar
+    for(let i=0;i<1200;i++){
+      const mi=Math.floor(r()*12), y=mi<9?2025:2026, mo=((mi+3)%12);
+      const d=new Date(y,mo,1+Math.floor(r()*28));
+      let x=r(),ri=0; while(x>rw[ri]&&ri<3){x-=rw[ri];ri++;}
+      const p=prods[Math.floor(Math.pow(r(),1.3)*prods.length)];
+      const units=Math.max(1,Math.round((5+r()*45)*season[mi]*(1+mi*0.02)));
+      out.push({"Invoice No":"INV-"+(1001+i),"Invoice Date":iso(d),"Product":p[0],"Region":regions[ri],"Units":units,"Rate (₹)":p[1],"Amount (₹)":units*p[1]});
+    }
+    return {name:"Sales register, FY 2025-26",cur:true,rows:out.sort((a,b)=>a["Invoice Date"]<b["Invoice Date"]?-1:1)};
+  },
+  expenses(){
+    const r=rng(42), out=[];
+    const heads=[["Rent",45000,0],["Salaries",180000,.04],["Electricity",9000,.25],["Internet & phone",4200,.05],["Travel",14000,.5],["Marketing",22000,.6],["Office supplies",6000,.4],["Repairs",5000,.9]];
+    const modes=["UPI","Bank transfer","Cash","Card"];
+    for(let mi=0;mi<12;mi++){
+      const y=mi<9?2025:2026, mo=(mi+3)%12;
+      for(const [h,base,vol] of heads){
+        const n=h==="Rent"||h==="Salaries"?1:1+Math.floor(r()*4);
+        for(let k=0;k<n;k++){
+          let amt=base/n*(1+(r()-.5)*2*vol);
+          if(h==="Electricity"&&(mo>=3&&mo<=5)) amt*=1.6;
+          if(h==="Marketing"&&(mo===9||mo===10)) amt*=2.1;
+          if(h==="Salaries"&&mi>=6) amt*=1.08;
+          const mode=h==="Salaries"||h==="Rent"?"Bank transfer":modes[Math.floor(r()*4)];
+          out.push({"Date":iso(new Date(y,mo,1+Math.floor(r()*27))),"Expense head":h,"Paid via":mode,"Amount":Math.round(amt)});
+        }
+      }
+    }
+    return {name:"Business expense book",cur:true,rows:out.sort((a,b)=>a.Date<b.Date?-1:1)};
+  },
+  fees(){
+    const r=rng(99), out=[];
+    const heads=[["Venue & stage",9000],["Sound & lights",6000],["Printing & posters",3000],["Food & refreshments",8000],["Prizes",4000],["Guest travel",3500],["Social media ads",2500]];
+    const events={4:"Finance Club Summit",8:"Commerce Fest",11:"Marketing Week"}; // month index from Apr
+    for(let mi=0;mi<12;mi++){
+      const y=mi<9?2025:2026, mo=(mi+3)%12, ev=events[mi]||"Regular activities", boost=events[mi]?3.2:1;
+      for(const [h,base] of heads){
+        if(!events[mi]&&(h==="Prizes"||h==="Guest travel"||h==="Sound & lights")) continue;
+        const b=Math.round(base*boost/100)*100;
+        const actual=Math.round(b*(.78+r()*.45));
+        out.push({"Spend date":iso(new Date(y,mo,2+Math.floor(r()*26))),"Activity":ev,"Budget head":h,"Budget":b,"Actual spend":actual,"Paid by":["Club fund","Sponsor","College grant"][Math.floor(r()*3)]});
+      }
+    }
+    return {name:"Student club budget vs spend, 2025-26",cur:true,rows:out.sort((a,b)=>a["Spend date"]<b["Spend date"]?-1:1)};
+  }
+};
+
+/* ---------- state ---------- */
+const S={name:"",cur:true,rows:[],prof:[],map:{},recs:[],months:[],f:{from:"",to:"",cat:"",cat2:""}};
+
+function load(name,rows,cur){
+  if(!rows.length) throw new Error("No rows found in that file.");
+  S.name=name; S.rows=rows; S.cur=cur!==false;
+  S.prof=profile(rows);
+  const g=guess(S.prof,rows);
+  if(!g.val) throw new Error("No column of numbers was found. The builder needs at least one amount column.");
+  S.map=g;
+  fillMapping();
+  rebuild();
+  $("#intro").style.display="none"; $("#dash").style.display="block";
+  $("#err").textContent="";
+  window.scrollTo(0,0);
+  if(window.CA) window.CA.onDashboard();
+}
+
+function fillMapping(){
+  const opts=(types,allowNone)=>(allowNone?['<option value="">None</option>']:[]).concat(S.prof.filter(p=>types.includes(p.type)).map(p=>`<option>${esc(p.name)}</option>`)).join("");
+  $("#mDate").innerHTML=opts(["date"],true);
+  $("#mVal").innerHTML=opts(["number"],false);
+  $("#mCat").innerHTML=opts(["category","text"],true);
+  $("#mCat2").innerHTML=opts(["category","text"],true);
+  $("#mDate").value=S.map.date; $("#mVal").value=S.map.val; $("#mCat").value=S.map.cat; $("#mCat2").value=S.map.cat2;
+}
+["#mDate","#mVal","#mCat","#mCat2"].forEach(id=>$(id).addEventListener("change",()=>{
+  S.map={date:$("#mDate").value,val:$("#mVal").value,cat:$("#mCat").value,cat2:$("#mCat2").value};
+  rebuild();
+}));
+
+function rebuild(){
+  const {date,val,cat,cat2}=S.map;
+  S.recs=S.rows.map(r=>({d:date?toDate(r[date]):null,v:toNum(r[val]),c:cat?(r[cat]||"(blank)"):"",c2:cat2?(r[cat2]||"(blank)"):"",raw:r})).filter(x=>!isNaN(x.v));
+  S.months=[...new Set(S.recs.filter(x=>x.d).map(x=>mKey(x.d)))].sort();
+  const mo=S.months.map(k=>`<option value="${k}">${mLabel(k)}</option>`).join("");
+  $("#fFrom").innerHTML=mo; $("#fTo").innerHTML=mo;
+  $("#fFrom").value=S.months[0]||""; $("#fTo").value=S.months[S.months.length-1]||"";
+  $("#fFrom").disabled=$("#fTo").disabled=!S.months.length;
+  const catOpts=(k,label)=>`<option value="">All</option>`+[...new Set(S.recs.map(x=>x[k]))].sort().map(v=>`<option>${esc(v)}</option>`).join("");
+  $("#fCatL").textContent=cat||"Filter"; $("#fCat").innerHTML=cat?catOpts("c",cat):""; $("#fCat").parentElement.style.display=cat?"":"none";
+  $("#fCat2L").textContent=cat2||"Filter"; $("#fCat2").innerHTML=cat2?catOpts("c2",cat2):""; $("#fCat2").parentElement.style.display=cat2?"":"none";
+  S.f={from:$("#fFrom").value,to:$("#fTo").value,cat:"",cat2:""};
+  $("#dsTitle").textContent=S.name;
+  $("#dsMeta").textContent=`${inr.format(S.rows.length)} rows, ${Object.keys(S.rows[0]).length} columns`+(S.months.length?`, ${mLabel(S.months[0])} to ${mLabel(S.months[S.months.length-1])}`:"");
+  render();
+}
+["#fFrom","#fTo","#fCat","#fCat2"].forEach(id=>$(id).addEventListener("change",()=>{
+  S.f={from:$("#fFrom").value,to:$("#fTo").value,cat:$("#fCat").value,cat2:$("#fCat2").value};
+  if(S.f.from&&S.f.to&&S.f.from>S.f.to){ $("#fTo").value=S.f.from; S.f.to=S.f.from; }
+  render();
+}));
+
+function filtered(){
+  const {from,to,cat,cat2}=S.f;
+  return S.recs.filter(x=>{
+    if(x.d&&from&&mKey(x.d)<from) return false;
+    if(x.d&&to&&mKey(x.d)>to) return false;
+    if(cat&&x.c!==cat) return false;
+    if(cat2&&x.c2!==cat2) return false;
+    return true;
+  });
+}
+function groupSum(recs,key){
+  const m=new Map(); recs.forEach(x=>m.set(x[key],(m.get(x[key])||0)+x.v));
+  return [...m.entries()].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);
+}
+function monthly(recs){
+  const from=S.f.from||S.months[0], to=S.f.to||S.months[S.months.length-1];
+  const keys=S.months.filter(k=>k>=from&&k<=to);
+  const m=new Map(keys.map(k=>[k,0]));
+  recs.forEach(x=>{ if(x.d){ const k=mKey(x.d); if(m.has(k)) m.set(k,m.get(k)+x.v);} });
+  return keys.map(k=>({k,label:mLabel(k),v:m.get(k)}));
+}
+
+/* ---------- render ---------- */
+function render(){
+  const recs=filtered(), cur=S.cur, {val,cat,cat2,date}=S.map;
+  $("#rowsShown").textContent=`Showing ${inr.format(recs.length)} of ${inr.format(S.recs.length)} rows`;
+  const total=recs.reduce((s,x)=>s+x.v,0);
+  const mon=date?monthly(recs):[];
+  const active=mon.filter(m=>m.v!==0);
+  const avg=active.length?total/active.length:0;
+  let change=null;
+  if(mon.length>=2){ const a=mon[mon.length-1].v,b=mon[mon.length-2].v; if(b) change={a,b,r:(a-b)/Math.abs(b),la:mon[mon.length-1].label,lb:mon[mon.length-2].label}; }
+  const g1=cat?groupSum(recs,"c"):[], g2=cat2?groupSum(recs,"c2"):[];
+  const top=g1[0];
+
+  const k=[];
+  k.push(kpi("Total "+val.toLowerCase().replace(/\s*\((₹|rs\.?|inr)\)/i,""),money(total,cur),`${inr.format(recs.length)} entries`));
+  k.push(kpi("Average per month",date?money(avg,cur):"Not available",date?`across ${active.length} month${active.length===1?"":"s"}`:"Choose a date column"));
+  k.push(change?kpi(`${change.la} vs ${change.lb}`,`<span class="${change.r>=0?"up":"down"}">${change.r>=0?"▲":"▼"} ${Math.abs(change.r*100).toFixed(1)}%</span>`,`${money(change.a,cur)} vs ${money(change.b,cur)}`):kpi("Month-on-month change","Not available","Needs two or more months"));
+  k.push(top?kpi("Largest "+cat.toLowerCase(),esc(top.k),`${money(top.v,cur)}, ${total?Math.round(top.v/total*100):0}% of total`):kpi("Largest group","None","Choose a group column"));
+  $("#kpis").innerHTML=k.join("");
+
+  $("#tTrend").textContent=`Monthly ${val.replace(/\s*\(₹\)/,"").toLowerCase()}`;
+  if(date&&mon.length) lineChart($("#cTrend"),mon,cur); else $("#cTrend").innerHTML=`<p class="muted" style="padding:40px 0">Choose a date column above to see the monthly trend.</p>`;
+  $("#tCat").textContent=cat?`By ${cat.toLowerCase()}`:"By category";
+  $("#sCat").textContent=g1.length?`${g1.length} groups`:"";
+  if(cat) barChart($("#cCat"),g1,total,cur); else $("#cCat").innerHTML=`<p class="muted">Choose a "Group by" column above.</p>`;
+  $("#tCat2").textContent=cat2?`By ${cat2.toLowerCase()}`:"By second group";
+  $("#sCat2").textContent=g2.length?`${g2.length} groups`:"";
+  if(cat2) barChart($("#cCat2"),g2,total,cur); else $("#cCat2").innerHTML=`<p class="muted">Choose a "Then by" column above.</p>`;
+
+  const ins=insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change,avg});
+  $("#insightList").innerHTML=ins.map(t=>`<li>${t}</li>`).join("");
+  S.lastInsights=ins.map(t=>t.replace(/<[^>]+>/g,""));
+  $("#aiOut").textContent="";
+
+  excelSteps();
+  table(recs);
+}
+function kpi(l,v,s){ return `<div class="kpi"><div class="label">${esc(l)}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`; }
+
+/* ---------- charts ---------- */
+function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
+function lineChart(el,data,cur){
+  const W=640,H=330,L=58,R=14,T=14,B=30, iw=W-L-R, ih=H-T-B;
+  const minV=Math.min(0,...data.map(d=>d.v)), max=niceMax(Math.max(...data.map(d=>d.v)));
+  const y=v=>T+ih-(v-minV)/(max-minV)*ih;
+  const x=i=>L+(data.length===1?iw/2:i*iw/(data.length-1));
+  let g="";
+  for(let i=0;i<=4;i++){ const v=minV+(max-minV)*i/4; g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${moneyShort(v,cur)}</text>`; }
+  const step=Math.ceil(data.length/12);
+  data.forEach((d,i)=>{ if(i%step===0) g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d.label}</text>`; });
+  const path=data.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(d.v).toFixed(1)).join("");
+  const area=path+`L${x(data.length-1)},${y(minV)}L${x(0)},${y(minV)}Z`;
+  const pts=data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.v)}" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/>`).join("");
+  const maxI=data.reduce((b,d,i)=>d.v>data[b].v?i:b,0);
+  const lab=`<text class="val" x="${x(maxI)}" y="${y(data[maxI].v)-12}" text-anchor="middle">${moneyShort(data[maxI].v,cur)}</text>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of monthly totals">${g}
+    <path d="${area}" fill="var(--series-1)" opacity=".08"/>
+    <path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
+    ${pts}${lab}
+    <line id="xh" y1="${T}" y2="${T+ih}" stroke="var(--ink-3)" stroke-dasharray="3 3" opacity="0"/>
+    <rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" id="hit"/></svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"), tip=el.querySelector(".tip"), xh=el.querySelector("#xh");
+  const move=e=>{
+    const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width;
+    const i=Math.max(0,Math.min(data.length-1,Math.round((px-L)/(data.length===1?1:iw/(data.length-1)))));
+    const d=data[i], prev=data[i-1];
+    xh.setAttribute("x1",x(i)); xh.setAttribute("x2",x(i)); xh.setAttribute("opacity",1);
+    tip.innerHTML=`<b>${d.label}</b><br>${money(d.v,cur)}`+(prev&&prev.v?`<br>${pct((d.v-prev.v)/Math.abs(prev.v))} vs ${prev.label}`:"");
+    tip.style.left=(x(i)/W*r.width)+"px"; tip.style.top=(y(d.v)/H*r.height)+"px"; tip.style.opacity=1;
+  };
+  svg.addEventListener("mousemove",move);
+  svg.addEventListener("mouseleave",()=>{tip.style.opacity=0;xh.setAttribute("opacity",0);});
+}
+function barChart(el,data,total,cur){
+  let rows=data.slice();
+  if(rows.length>8){ const rest=rows.slice(7).reduce((s,d)=>s+d.v,0); rows=rows.slice(0,7).concat([{k:`Other (${data.length-7})`,v:rest}]); }
+  const W=460, rowH=34, T=4, labW=Math.min(170,Math.max(...rows.map(d=>String(d.k).length))*7+10), valW=92, H=T+rows.length*rowH;
+  const iw=W-labW-valW, max=Math.max(...rows.map(d=>Math.abs(d.v)))||1;
+  let s="";
+  rows.forEach((d,i)=>{
+    const yy=T+i*rowH, w=Math.max(2,Math.abs(d.v)/max*iw), name=String(d.k);
+    const nm=name.length>24?name.slice(0,23)+"…":name;
+    s+=`<g class="bar" data-i="${i}"><rect x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>
+      <text x="${labW-10}" y="${yy+rowH/2+4}" text-anchor="end">${esc(nm)}</text>
+      <path d="M${labW},${yy+8} h${w-4} a4,4 0 0 1 4,4 v${rowH-24} a4,4 0 0 1 -4,4 h-${w-4} z" fill="var(--series-1)"/>
+      <text class="val" x="${labW+w+8}" y="${yy+rowH/2+4}">${moneyShort(d.v,cur)}</text></g>`;
+  });
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${s}</svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"), tip=el.querySelector(".tip");
+  svg.querySelectorAll(".bar").forEach(b=>{
+    b.addEventListener("mouseenter",()=>{
+      const d=rows[+b.dataset.i], r=svg.getBoundingClientRect(), yy=T+(+b.dataset.i)*rowH;
+      tip.innerHTML=`<b>${esc(d.k)}</b><br>${money(d.v,cur)}, ${total?(d.v/total*100).toFixed(1):0}% of total`;
+      tip.style.left=((labW+Math.abs(d.v)/max*iw/2)/W*r.width)+"px"; tip.style.top=(yy/H*r.height+6)+"px"; tip.style.opacity=1;
+      b.querySelector("path").setAttribute("opacity",.8);
+    });
+    b.addEventListener("mouseleave",()=>{tip.style.opacity=0;b.querySelector("path").setAttribute("opacity",1);});
+  });
+}
+
+/* ---------- auto-insights (rule-based, runs locally) ---------- */
+function insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change}){
+  const out=[]; if(!recs.length) return ["No rows match these filters. Widen the month range or clear a filter."];
+  const vname=val.replace(/\s*\(₹\)/,"").toLowerCase();
+  if(mon.length>=2){
+    const hi=mon.reduce((a,b)=>b.v>a.v?b:a), lo=mon.reduce((a,b)=>b.v<a.v?b:a);
+    out.push(`<b>${hi.label}</b> was the highest month at ${money(hi.v,cur)}; <b>${lo.label}</b> was the lowest at ${money(lo.v,cur)}.`);
+    if(mon.length>=6){
+      const h=Math.floor(mon.length/2), a=mon.slice(0,h).reduce((s,m)=>s+m.v,0)/h, b=mon.slice(-h).reduce((s,m)=>s+m.v,0)/h;
+      if(a) out.push(`Monthly ${vname} in the second half of the period averaged ${money(b,cur)}, ${b>=a?"up":"down"} <b>${Math.abs((b-a)/a*100).toFixed(0)}%</b> on the first half.`);
+    }
+    const mean=mon.reduce((s,m)=>s+m.v,0)/mon.length, sd=Math.sqrt(mon.reduce((s,m)=>s+(m.v-mean)**2,0)/mon.length);
+    const spikes=mon.filter(m=>sd&&(m.v-mean)/sd>1.5);
+    if(spikes.length) out.push(`Unusual spike: ${spikes.map(m=>`<b>${m.label}</b> (${money(m.v,cur)})`).join(", ")} ran well above the monthly average of ${money(mean,cur)}. Worth checking what drove it.`);
+  }
+  if(g1.length>=2){
+    const share=total?g1[0].v/total:0, top3=g1.slice(0,3).reduce((s,g)=>s+g.v,0)/(total||1);
+    out.push(`<b>${esc(g1[0].k)}</b> is the largest ${cat.toLowerCase()} with ${Math.round(share*100)}% of the total${g1.length>3?`; the top three together make up ${Math.round(top3*100)}%`:""}.`);
+    // fastest growing group
+    if(mon.length>=4 && S.map.date){
+      const h=Math.floor(mon.length/2), firstKeys=new Set(mon.slice(0,h).map(m=>m.k)), lastKeys=new Set(mon.slice(-h).map(m=>m.k));
+      let best=null;
+      g1.slice(0,8).forEach(g=>{
+        let a=0,b=0; recs.forEach(x=>{ if(x.c===g.k&&x.d){const k=mKey(x.d); if(firstKeys.has(k))a+=x.v; if(lastKeys.has(k))b+=x.v;} });
+        if(a>0){ const r=(b-a)/a; if(!best||r>best.r) best={k:g.k,r}; }
+      });
+      if(best&&Math.abs(best.r)>.05) out.push(`<b>${esc(best.k)}</b> grew fastest: ${pct(best.r)} from the first half of the period to the second.`);
+    }
+  }
+  if(g2.length>=2) out.push(`By ${cat2.toLowerCase()}, <b>${esc(g2[0].k)}</b> leads with ${money(g2[0].v,cur)} and <b>${esc(g2[g2.length-1].k)}</b> is smallest at ${money(g2[g2.length-1].v,cur)}.`);
+  // budget vs actual special case
+  const bcol=S.prof.find(p=>p.type==="number"&&/budget/i.test(p.name)&&p.name!==val);
+  if(bcol&&/actual|spend/i.test(val)){
+    const b=filtered().reduce((s,x)=>s+(toNum(x.raw[bcol.name])||0),0);
+    if(b) out.unshift(`Spending is ${total>b?"<b>over</b>":"<b>under</b>"} budget by ${money(Math.abs(total-b),cur)} (${pct((total-b)/b)} against a budget of ${money(b,cur)}).`);
+  }
+  if(change&&Math.abs(change.r)>.15) out.push(`${change.la} moved ${pct(change.r)} compared with ${change.lb}. A swing this size usually has a specific cause, such as a festival, a price change or a one-off bill.`);
+  return out.slice(0,6);
+}
+
+/* ---------- excel helper ---------- */
+function colLetter(name){ const i=Object.keys(S.rows[0]).indexOf(name); let s="",n=i+1; while(n>0){const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; }
+function excelSteps(){
+  const {date,val,cat,cat2}=S.map, V=colLetter(val), last=S.rows.length+1;
+  const steps=[];
+  steps.push(`Total ${esc(val)}:<code class="f">=SUM(${V}2:${V}${last})</code>`);
+  if(cat){ const C=colLetter(cat), ex=S.f.cat||(groupSum(S.recs,"c")[0]||{}).k||"Value";
+    steps.push(`Total for one ${esc(cat.toLowerCase())}:<code class="f">=SUMIFS(${V}:${V}, ${C}:${C}, "${esc(ex)}")</code>`);
+    steps.push(`Share of total (format as %):<code class="f">=SUMIFS(${V}:${V}, ${C}:${C}, "${esc(ex)}") / SUM(${V}:${V})</code>`); }
+  if(date){ const D=colLetter(date), mk=S.f.to||S.months[S.months.length-1]||"2026-03";
+    const [y,m]=mk.split("-");
+    steps.push(`Total for one month:<code class="f">=SUMIFS(${V}:${V}, ${D}:${D}, "&gt;="&amp;DATE(${y},${+m},1), ${D}:${D}, "&lt;"&amp;EDATE(DATE(${y},${+m},1),1))</code>`); }
+  steps.push(`Build the same view as a PivotTable: Insert &gt; PivotTable, put <b>${esc(cat||"your group column")}</b> in Rows${date?`, <b>${esc(date)}</b> in Columns (group by Months)`:""} and <b>${esc(val)}</b> in Values.`);
+  steps.push(`Ask an AI assistant to check your work: <i>"Explain what this SUMIFS formula does and test it on three rows of my data."</i> Always compare its answer with the totals here.`);
+  $("#excelSteps").innerHTML=steps.map(s=>`<li>${s}</li>`).join("");
+}
+
+/* ---------- table ---------- */
+function table(recs){
+  const cols=Object.keys(S.rows[0]), shown=recs.slice(0,100);
+  const isNum=c=>(S.prof.find(p=>p.name===c)||{}).type==="number";
+  $("#table").innerHTML=`<thead><tr>${cols.map(c=>`<th class="${isNum(c)?"num":""}" scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
+    shown.map(x=>`<tr>${cols.map(c=>`<td class="${isNum(c)?"num":""}">${isNum(c)&&!isNaN(toNum(x.raw[c]))?inr.format(toNum(x.raw[c])):esc(x.raw[c])}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  $("#tableNote").textContent=recs.length>100?`First 100 of ${inr.format(recs.length)} filtered rows.`:`${recs.length} filtered rows.`;
+}
+
+/* ---------- actions ---------- */
+$("#btnPrint").onclick=()=>window.print();
+$("#btnNew").onclick=()=>{ $("#dash").style.display="none"; $("#intro").style.display=""; $("#file").value=""; window.scrollTo(0,0); };
+$("#btnCsv").onclick=()=>{
+  const recs=filtered(), lines=[["Section","Group","Total"]];
+  if(S.map.date) monthly(recs).forEach(m=>lines.push(["Month",m.label,Math.round(m.v)]));
+  if(S.map.cat) groupSum(recs,"c").forEach(g=>lines.push([S.map.cat,g.k,Math.round(g.v)]));
+  if(S.map.cat2) groupSum(recs,"c2").forEach(g=>lines.push([S.map.cat2,g.k,Math.round(g.v)]));
+  const csv=lines.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+  window.CA.saveFile((S.name||"dashboard").replace(/[^\w-]+/g,"_")+"_summary.csv",csv,"text/csv");
+};
+
+/* optional AI summary using the user's own Gemini key (key is kept only in this page's memory) */
+$("#btnAi").onclick=async()=>{
+  const out=$("#aiOut");
+  const recs=filtered(), mon=S.map.date?monthly(recs):[];
+  const facts={dataset:S.name,amount_column:S.map.val,rows:recs.length,total:Math.round(recs.reduce((s,x)=>s+x.v,0)),
+    monthly:mon.map(m=>[m.label,Math.round(m.v)]),by_group:S.map.cat?groupSum(recs,"c").slice(0,10).map(g=>[g.k,Math.round(g.v)]):[],
+    by_second_group:S.map.cat2?groupSum(recs,"c2").slice(0,10).map(g=>[g.k,Math.round(g.v)]):[],auto_insights:S.lastInsights};
+  const prompt="You are a finance tutor for B.Com students in India. Using ONLY these aggregated figures (amounts in Indian rupees), write a 5-bullet manager summary in plain English, then 2 questions the student should investigate. Do not invent numbers. Use plain text bullets starting with a dash, no markdown symbols.\n"+JSON.stringify(facts);
+  out.textContent="Writing summary...";
+  try{ await window.CA.ai(prompt,t=>{out.textContent=t;}); }
+  catch(e){ out.textContent="AI summary unavailable: "+((e&&e.message)||"try again later")+" The auto-insights above are unaffected."; }
+};
+window.DB={loadSample(k){ if(SAMPLES[k]){ const d=SAMPLES[k](); load(d.name,d.rows,d.cur); } }};
+setTimeout(()=>{ if(window.CA&&window.CA.inClaude){ $("#btnPrint").style.display="none"; } if(window.CA&&window.CA.hasAI()){ $("#aiKey").style.display="none"; $("#btnAi").textContent="Write AI summary"; } },1500);
+
+/* ---------- file input ---------- */
+const drop=$("#drop"), file=$("#file");
+drop.onclick=()=>file.click();
+drop.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click();} };
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>{ if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
+file.onchange=()=>{ if(file.files[0]) readFile(file.files[0]); };
+
+async function readFile(f){
+  $("#err").textContent="";
+  try{
+    const name=f.name.replace(/\.[^.]+$/,"");
+    if(/\.xlsx?$/i.test(f.name)){
+      if(!window.XLSX){ try{ await loadScript("vendor/xlsx.full.min.js"); }catch(_){ await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"); } }
+      const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
+      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:"",raw:true});
+      load(name,rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v instanceof Date?iso(v):v]))),true);
+    } else {
+      load(name,parseCSV(await f.text()),true);
+    }
+  }catch(e){ $("#err").textContent="Couldn't read that file: "+e.message+" Try saving it as CSV."; }
+}
+function loadScript(src){ return new Promise((ok,bad)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>bad(new Error("The Excel reader didn't load (no internet?).")); document.head.appendChild(s); }); }
+
+document.querySelectorAll(".sample").forEach(b=>b.onclick=()=>{ const d=SAMPLES[b.dataset.sample](); load(d.name,d.rows,d.cur); });
+
+// allow deep-link for demos: ?sample=sales
+const qs=new URLSearchParams(location.search).get("sample");
+if(qs&&SAMPLES[qs]){ if(!location.hash) history.replaceState(null,"","#dashboard"); setTimeout(()=>{ const d=SAMPLES[qs](); load(d.name,d.rows,d.cur); },0); }
+})();
+</script>
+<script>
+(() => {
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* =============== CONTENT =============== */
+const MODULES = [
+ {id:"m1", title:"Excel for business data", blurb:"Clean data, total it by category and summarise it with PivotTables.", lessons:[
+  {id:"m1l1", title:"Clean your data before you analyse it", mins:12,
+   body:["Most errors in a business report come from messy data, not wrong formulas. Extra spaces, names typed in different cases and duplicate invoices all change your totals without any warning.",
+         "Spend five minutes cleaning a copy of the data first. Keep the original sheet untouched so you can always check back."],
+   steps:["=TRIM(A2) removes extra spaces from a party name.","=PROPER(A2) turns “abc traders” into “Abc Traders”.","Data > Remove Duplicates on the Invoice No column removes repeated invoices.","Data > Text to Columns splits “Vadodara-North” into two columns."],
+   tryit:"Open any sales sheet, add a helper column with =PROPER(TRIM(B2)) for the customer name and count how many names changed.",
+   prompt:"I have a column of customer names with extra spaces and mixed capitals. Give me one Excel formula to clean them and explain each part."},
+  {id:"m1l2", title:"Totals by category with SUMIFS and COUNTIFS", mins:15,
+   body:["SUMIFS adds up the numbers that match one or more conditions, which is what most commerce questions really are: sales for the North region, expenses on Travel in March, fees collected from final-year students.",
+         "The order is always: what to add, then pairs of (where to look, what to match). COUNTIFS uses the same pairs but counts rows instead of adding them."],
+   steps:["=SUMIFS(G:G, D:D, \"North\") totals column G where column D is North.","=SUMIFS(G:G, D:D, \"North\", C:C, \"Calculators\") adds a second condition.","=COUNTIFS(D:D, \"North\") counts invoices from the North region.","=SUMIFS(G:G, B:B, \">=\"&DATE(2025,4,1), B:B, \"<\"&DATE(2025,5,1)) totals April 2025."],
+   tryit:"Use the sample sales register in the Dashboard Builder, then check its ‘Largest product’ total with your own SUMIFS in Excel.",
+   prompt:"Write an Excel SUMIFS formula to total column G (Amount) where column D (Region) is \"Surat\" and column B (Date) is in May 2025. Explain each argument."},
+  {id:"m1l3", title:"XLOOKUP and PivotTables", mins:15,
+   body:["XLOOKUP finds a value in one table and brings back a matching value, such as the rate of a product code or the GSTIN of a party. It replaces VLOOKUP and works in any direction.",
+         "A PivotTable summarises thousands of rows in seconds: drag a category to Rows, months to Columns and the amount to Values. It is the fastest way to answer “which product sold most each month?”."],
+   steps:["=XLOOKUP(A2, Rates!A:A, Rates!B:B, \"Not found\") brings the rate for a product code.","Insert > PivotTable, then put Product in Rows and Amount in Values.","Right-click a date in the PivotTable > Group > Months to see monthly totals.","Show Values As > % of Grand Total gives each product’s share."],
+   tryit:"Build a PivotTable of sales by Region and Month and compare it with the Dashboard Builder’s charts.",
+   prompt:"Explain the difference between VLOOKUP and XLOOKUP with a small example from a sales register."}
+ ]},
+ {id:"m2", title:"AI for Excel and business writing", blurb:"Write clear prompts, get formulas from AI and check every answer.", lessons:[
+  {id:"m2l1", title:"Prompting basics: role, task, data, format", mins:10,
+   body:["AI gives better answers when you say who it should act as, what you need, what data it is working with and what the answer should look like.",
+         "A vague prompt such as “help with Excel” gets a vague answer. A complete prompt gets a formula you can paste."],
+   steps:["Role: “You are an Excel tutor for B.Com students.”","Task: “Write a formula to total sales by region.”","Data: “Region is in column D, Amount in column G, rows 2 to 1201.”","Format: “Give the formula, then explain it in three bullet points.”"],
+   tryit:"Rewrite the prompt “make my expense sheet better” using role, task, data and format, then test it in the AI tutor.",
+   prompt:"You are an Excel tutor for B.Com students. My expense sheet has Date in A, Category in B and Amount in C. Suggest three useful summaries and the formula for each."},
+  {id:"m2l2", title:"Let AI write and debug formulas", mins:12,
+   body:["Paste the exact formula and the error you see. Tell AI what the columns contain and what result you expected. Ask it to explain the fix, not only to give it, so you learn the pattern.",
+         "Common errors: #N/A (lookup value not found), #VALUE! (text where a number is expected) and a SUMIFS returning 0 because the ranges are different sizes or the numbers are stored as text."],
+   steps:["Share the formula, the error and a few sample rows.","Ask: “Why does this happen and how do I fix it?”","Paste the fixed formula and test it on three rows you can check by hand.","Keep a log of prompts that worked: it becomes your personal shortcut list."],
+   tryit:"Ask the AI tutor why =SUMIFS(G2:G100, D2:D90, \"North\") gives an error, then fix it.",
+   prompt:"My formula =SUMIFS(G2:G100, D2:D90, \"North\") gives #VALUE!. Explain why and give the corrected formula."},
+  {id:"m2l3", title:"Check AI output and write summaries", mins:12,
+   body:["AI can sound confident and still be wrong. Before you use any AI number in a report, recalculate it with a formula or compare it with a PivotTable.",
+         "AI is excellent at turning a table into a short summary for a manager. Give it the totals, not your raw customer data, and ask for plain English with no invented numbers."],
+   steps:["Check: recalculate one AI number with SUM or SUMIFS.","Protect: remove names, phone numbers and GSTINs before pasting data.","Summarise: “Summarise these totals in five bullet points for a manager. Use only these numbers.”","Acknowledge: note in your assignment where AI helped."],
+   tryit:"Use the Dashboard Builder’s AI summary on a sample dataset and check two of its numbers against the data table.",
+   prompt:"Here are monthly sales totals: Apr 5.6L, May 6.1L, Jun 6.6L. Summarise the trend in three bullet points for a manager and suggest one question to investigate. Do not invent numbers."}
+ ]},
+ {id:"m3", title:"Canva for business communication", blurb:"Turn your analysis into one-page reports, infographics and pitch decks.", lessons:[
+  {id:"m3l1", title:"Design a one-page business report", mins:12,
+   body:["A manager reads a report in under a minute. Put the main finding at the top as the title, then two or three key numbers, one chart and a short list of actions.",
+         "Use one font family, two or three colours and plenty of white space. Every element should answer “so what?”."],
+   steps:["Search Canva for “one page report” or start from an A4 document.","Title = your finding, e.g. “Calculators drive a third of sales”.","Add three number boxes: total, growth, top product.","Insert one chart and three recommended actions."],
+   tryit:"Make a one-page report from the sales sample: title, three numbers, the monthly trend chart and two actions.",
+   prompt:"Suggest a title and three key messages for a one-page report on these results: total sales 98.7L, calculators 34% of sales, November peak month."},
+  {id:"m3l2", title:"Charts and infographics from Excel", mins:10,
+   body:["Pick the chart for the question: a line for change over time, a bar for comparing categories, a single big number for a headline. Avoid 3D and pie charts with many slices.",
+         "You can recreate a chart with Canva’s chart element by pasting your totals, or save the Dashboard Builder as a PDF and place it in Canva."],
+   steps:["Line chart: monthly sales.","Bar chart, sorted largest first: sales by product.","Big number: total sales with the change versus last year.","Label the chart directly so readers do not need a legend."],
+   tryit:"Paste the product totals from the Dashboard Builder summary CSV into a Canva bar chart.",
+   prompt:"I want to show sales by product for 6 products and the monthly trend for 12 months. Which chart should I use for each and why?"},
+  {id:"m3l3", title:"A six-slide pitch deck", mins:15,
+   body:["Investors and judges expect a clear story: problem, solution, market, business model, numbers and the ask. One message per slide, a big title and a visual.",
+         "Use AI to draft speaker notes, then rewrite them in your own words so you can speak naturally."],
+   steps:["Slide 1: the problem, with one number.","Slide 2: your solution.","Slide 3: who the customers are and how many.","Slides 4–6: how you earn, the numbers, and what you need."],
+   tryit:"Build a six-slide deck for a student start-up idea in Canva and ask the AI tutor for feedback on your slide titles.",
+   prompt:"Give me six slide titles and one-line speaker notes for a pitch deck about a campus stationery delivery start-up."}
+ ]},
+ {id:"m4", title:"Integrated capstone", blurb:"Go from raw data to an AI-assisted insight and a professional presentation.", lessons:[
+  {id:"m4l1", title:"Choose a dataset and a business question", mins:8,
+   body:["A good capstone starts with one clear question, such as “Which region should get more stock next quarter?” or “Where can the club cut spending?”.",
+         "Use a sample dataset from this site or a synthetic version of a family business’s data. Never use real personal or confidential data."],
+   steps:["Write your question in one sentence.","Pick a dataset: sales, expenses or budget.","List the two or three numbers that would answer it.","Agree the question with your mentor."],
+   tryit:"Write your capstone question and the numbers you need in the AI tutor and ask it whether the question is specific enough.",
+   prompt:"Is this a good business question for a student capstone: “How are sales doing?” Suggest three more specific versions."},
+  {id:"m4l2", title:"Analyse with Excel and the Dashboard Builder", mins:20,
+   body:["Load the data in the Dashboard Builder to see the overall picture and the auto-insights. Then rebuild the key numbers in Excel using the formulas it shows.",
+         "Use filters to test your question: compare regions, months or categories and note what changes."],
+   steps:["Upload the data and check the detected columns.","Read the insights and write down the three that matter for your question.","Rebuild those numbers in Excel with SUMIFS or a PivotTable.","Ask AI for a five-point summary using only your totals."],
+   tryit:"Complete the Sales performance review mini project.",
+   prompt:"Here are my totals by region and month. What three comparisons would best answer “Which region should get more stock next quarter?”"},
+  {id:"m4l3", title:"Present, reflect and acknowledge AI", mins:15,
+   body:["Present your answer in a one-page Canva report or a short deck: the finding, the evidence and the recommendation.",
+         "Finish with a short reflection: what AI helped with, what you checked yourself, and one thing you would do differently."],
+   steps:["Finding first, then evidence, then recommendation.","Include one chart and three numbers.","Add an “AI use” note: which tool, for what, and how you checked it.","Present in three minutes to your peer group."],
+   tryit:"Submit your capstone report and AI-use note to your mentor.",
+   prompt:"Review my recommendation for clarity and suggest how to make it more convincing in two sentences: [paste your recommendation]."}
+ ]}
+];
+
+const QUIZ = {
+ m1:[
+  {q:"Which formula totals column G only where column D is “North”?", o:["=SUM(G:G,\"North\")","=SUMIFS(G:G, D:D, \"North\")","=COUNTIFS(G:G, \"North\")","=SUMIFS(D:D, G:G, \"North\")"], a:1, e:"SUMIFS takes the range to add first, then the range to check and the value to match."},
+  {q:"What does =TRIM(A2) do?", o:["Removes extra spaces","Rounds the number","Deletes the row","Changes text to capitals"], a:0, e:"TRIM removes leading, trailing and repeated spaces, which often break lookups and totals."},
+  {q:"You want monthly totals for 1,200 invoices quickly. The best tool is:", o:["Typing a SUM for each month","A PivotTable grouped by Months","Conditional formatting","Sorting by date"], a:1, e:"A PivotTable summarises large data in seconds and can group dates by month."},
+  {q:"XLOOKUP returns “Not found”. The most likely reason is:", o:["The file is too large","The lookup value does not exist in the lookup range","XLOOKUP only works on numbers","The sheet is protected"], a:1, e:"The fourth argument is shown when no match exists, often because of spelling or extra spaces."},
+  {q:"COUNTIFS(D:D,\"Surat\") returns:", o:["The total sales of Surat","The number of rows where D is Surat","The average for Surat","The first Surat row"], a:1, e:"COUNTIFS counts matching rows; it does not add amounts."}],
+ m2:[
+  {q:"Which prompt is most likely to give a usable formula?", o:["Help with Excel","Fix my sheet","You are an Excel tutor. Amount is in G, Region in D (rows 2–1201). Write a formula for total North sales and explain it.","Write a formula"], a:2, e:"It gives a role, the task, the data layout and the format."},
+  {q:"AI gives you a total of ₹12.4 L. Before using it you should:", o:["Use it straight away","Recalculate it with a formula or PivotTable","Ask the AI if it is sure","Round it"], a:1, e:"Always verify AI numbers against the data yourself."},
+  {q:"Which data should you NOT paste into a public AI tool?", o:["Monthly totals","Customer names with phone numbers","Column headings","A formula with an error"], a:1, e:"Personal or confidential data should be removed before using AI tools."},
+  {q:"=SUMIFS(G2:G100, D2:D90, \"North\") gives #VALUE!. Why?", o:["North is misspelt","The ranges are different sizes","SUMIFS cannot use text","Column G is empty"], a:1, e:"Every range in SUMIFS must be the same size: G2:G100 and D2:D90 are not."},
+  {q:"When AI helped with an assignment, you should:", o:["Hide it","Acknowledge where and how AI was used","Only use AI for the conclusion","Copy the answer exactly"], a:1, e:"Acknowledging AI use is part of honest academic work."}],
+ m3:[
+  {q:"The title of a one-page report should be:", o:["“Report”","The main finding, e.g. “Calculators drive a third of sales”","The date","The company logo"], a:1, e:"A finding as the title tells the reader the message immediately."},
+  {q:"Best chart for sales over 12 months:", o:["Pie chart","Line chart","3D bar chart","Table only"], a:1, e:"Line charts show change over time clearly."},
+  {q:"Best chart to compare sales of 6 products:", o:["Bar chart sorted largest first","Pie chart with 6 slices","Scatter plot","Radar chart"], a:0, e:"Sorted bars make comparison and ranking easy."},
+  {q:"How many main messages should one slide carry?", o:["One","Three","Five","As many as fit"], a:0, e:"One message per slide keeps the audience focused."},
+  {q:"Good practice for colours in a business design:", o:["Use as many as possible","Two or three colours used consistently","A different colour on every slide","Only neon colours"], a:1, e:"A small, consistent palette looks professional."}],
+ m4:[
+  {q:"Which is the strongest capstone question?", o:["How is business?","Which region should get more stock next quarter, based on last year’s sales?","Is Excel good?","What is AI?"], a:1, e:"It is specific, measurable and leads to a decision."},
+  {q:"After the Dashboard Builder shows an insight, the next step is:", o:["Paste it into the report without checking","Rebuild the number in Excel to confirm it","Delete the data","Ask a friend"], a:1, e:"Rebuilding key numbers confirms them and builds your Excel skill."},
+  {q:"Which data is acceptable for a capstone project?", o:["Real customer phone numbers","Synthetic or anonymised data","A friend’s bank statement","Confidential company payroll"], a:1, e:"Use synthetic or anonymised data to protect privacy."},
+  {q:"A good capstone presentation order is:", o:["Evidence, method, finding","Finding, evidence, recommendation","Title, thanks, questions","Data table only"], a:1, e:"Lead with the answer, then support it and say what to do."},
+  {q:"An “AI use” note should include:", o:["Nothing","Which tool, what it was used for, and how you checked it","Only the AI’s name","Your password"], a:1, e:"This makes your use of AI transparent and responsible."}]
+};
+
+const PROMPTS = [
+ ["Excel","Total by category","Write an Excel SUMIFS formula to total [amount column] where [category column] is \"[value]\". Explain each argument."],
+ ["Excel","Fix a formula","My formula [paste formula] shows [error]. My columns are: [describe]. Explain why and give the corrected formula."],
+ ["Excel","Clean names","Give me one Excel formula to remove extra spaces and fix capital letters in column [B]."],
+ ["Excel","Lookup a rate","Write an XLOOKUP formula to bring the rate for each product code in column A from the sheet ‘Rates’ (codes in A, rates in B)."],
+ ["Excel","Month from date","Write a formula that turns a date in A2 into a month label like “Apr-25” so I can group sales by month."],
+ ["Excel","PivotTable steps","List the exact clicks to build a PivotTable of [amount] by [category] and month, showing % of total."],
+ ["Analysis","Find the story","Here are my totals: [paste totals]. What are the three most important things a manager should notice? Use only these numbers."],
+ ["Analysis","Explain a spike","Sales jumped from [x] to [y] in [month]. List five possible business reasons a student should check."],
+ ["Analysis","Budget variance","Budget was [x] and actual spend was [y] across these heads: [paste]. Which heads are over budget and by what %?"],
+ ["Analysis","Questions to ask","I am analysing [dataset]. Suggest five business questions I could answer with it, from simple to advanced."],
+ ["Writing","Manager summary","Summarise this table in five bullet points for a manager, in plain English, without inventing numbers: [paste table]."],
+ ["Writing","Email to a client","Draft a polite, short email to a client reminding them that invoice [no.] for ₹[amount] is due on [date]."],
+ ["Writing","Explain simply","Explain [concept, e.g. working capital] to a first-year B.Com student with one example from a small shop."],
+ ["Canva","Report title","Suggest three report titles that state the main finding for these results: [paste results]."],
+ ["Canva","Pitch deck outline","Give six slide titles and one-line speaker notes for a pitch about [idea]."],
+ ["Learning","Quiz me","Ask me five multiple-choice questions on [topic, e.g. SUMIFS], one at a time, and explain each answer after I reply."]
+];
+
+const PROJECTS = [
+ {id:"p1", title:"Monthly expense tracker", level:"Beginner", sample:"expenses",
+  brief:"A small business wants to know where its money goes each month and which expense heads are rising.",
+  steps:["Open the Business expense book sample in the Dashboard Builder","Note the largest expense head and its share of total","Rebuild the monthly total for one month with SUMIFS in Excel","Add conditional formatting to flag any month above the average","Write three bullet points of advice for the owner"]},
+ {id:"p2", title:"Sales performance review", level:"Intermediate", sample:"sales",
+  brief:"A stationery distributor in Gujarat asks which products and regions to focus on next year.",
+  steps:["Open the Sales register sample in the Dashboard Builder","Filter by each region and record its total and top product","Build a PivotTable of sales by product and month in Excel","Use the AI tutor to draft a five-point manager summary from your totals","Check two AI numbers against your PivotTable","Make a one-page Canva report with one chart and three actions"]},
+ {id:"p3", title:"Club budget vs actual", level:"Intermediate", sample:"fees",
+  brief:"Your commerce club treasurer needs to explain spending to the faculty advisor before next year’s budget.",
+  steps:["Open the Student club budget sample in the Dashboard Builder","Record total budget, total spend and the variance","Find the three budget heads with the largest overspend in Excel","Suggest one saving for each of those heads","Present the result as a three-slide Canva deck"]},
+ {id:"p4", title:"Start-up pitch deck", level:"Capstone", sample:null,
+  brief:"Pitch a campus business idea to a panel of judges with numbers to back it up.",
+  steps:["Write the problem and your idea in two sentences","Estimate monthly revenue and costs in a simple Excel sheet","Ask the AI tutor to challenge your three biggest assumptions","Build a six-slide deck in Canva","Add an “AI use” note to your final slide"]}
+];
+
+const ICON = {
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',
+ brush:'<path d="M14 4l6 6-8 8H6v-6z"/><path d="M4 20l2-2"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ box:'<path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ fire:'<path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8 0 4 3 7 7 7z"/>'
+};
+const svgI = (k, s=26) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+
+/* =============== STATE =============== */
+const KEY = "commerceai-lab-v1";
+const blank = () => ({name:"", lessons:{}, quiz:{}, prompts:{}, steps:{}, days:[], dash:0});
+let S = blank(), memOnly = false;
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { memOnly = true; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { memOnly = true; } }
+const today = () => { const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+function touch(){ const t = today(); if (!S.days.includes(t)) { S.days.push(t); S.days = S.days.slice(-120); } }
+function streak(){
+  const set = new Set(S.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate()-1);
+  for (;;) { const k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if (set.has(k)) { n++; d.setDate(d.getDate()-1); } else break; }
+  return n;
+}
+const allLessons = MODULES.flatMap(m => m.lessons.map(l => Object.assign({mod:m}, l)));
+const modDone = m => m.lessons.filter(l => S.lessons[l.id]).length;
+const projDone = p => p.steps.every((_, i) => (S.steps[p.id]||[])[i]);
+const promptsLearned = () => Object.values(S.prompts).filter(Boolean).length;
+const lessonsDone = () => allLessons.filter(l => S.lessons[l.id]).length;
+
+const BADGES = [
+ {id:"first", name:"First step", icon:"star", desc:"Complete your first lesson", test:() => lessonsDone() >= 1},
+ {id:"m1", name:"Excel Explorer", icon:"table", desc:"Finish Excel for business data", test:() => modDone(MODULES[0]) === 3},
+ {id:"m2", name:"AI Apprentice", icon:"spark", desc:"Finish AI for Excel and writing", test:() => modDone(MODULES[1]) === 3},
+ {id:"m3", name:"Design Starter", icon:"brush", desc:"Finish Canva for business", test:() => modDone(MODULES[2]) === 3},
+ {id:"m4", name:"Capstone Complete", icon:"flag", desc:"Finish the integrated capstone", test:() => modDone(MODULES[3]) === 3},
+ {id:"quiz", name:"Quiz Ace", icon:"check", desc:"Score 75% or more on any quiz", test:() => Object.values(S.quiz).some(v => v >= 75)},
+ {id:"quizall", name:"Quiz Master", icon:"check", desc:"Score 75% or more on all four quizzes", test:() => MODULES.every(m => (S.quiz[m.id]||0) >= 75)},
+ {id:"prompts", name:"Prompt Collector", icon:"bolt", desc:"Learn 8 AI shortcuts", test:() => promptsLearned() >= 8},
+ {id:"proj", name:"Project Builder", icon:"box", desc:"Complete 2 mini projects", test:() => PROJECTS.filter(projDone).length >= 2},
+ {id:"dash", name:"Dashboard Maker", icon:"chart", desc:"Build your first dashboard", test:() => S.dash >= 1},
+ {id:"streak", name:"5-day streak", icon:"fire", desc:"Learn on 5 days in a row", test:() => streak() >= 5}
+];
+const earned = () => new Set(BADGES.filter(b => b.test()).map(b => b.id));
+let lastEarned = earned();
+function commit(){
+  touch(); save();
+  const now = earned();
+  const fresh = BADGES.filter(b => now.has(b.id) && !lastEarned.has(b.id));
+  lastEarned = now;
+  if (fresh.length) toast("Badge earned: " + fresh.map(b => b.name).join(", "));
+}
+let toastT;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 3200); }
+
+/* =============== AI (Claude in the hosted page, Gemini key elsewhere) =============== */
+let sampleNs = null, dlNs = null;
+const inClaude = !!(window.claude && typeof window.claude.use === "function");
+if (inClaude) {
+  window.claude.use("sample").then(s => { sampleNs = s; refreshKeyRow(); }).catch(() => {});
+  window.claude.use("downloads").then(d => { dlNs = d; }).catch(() => {});
+}
+function refreshKeyRow(){
+  const row = $("#tutorKey"); if (row) row.hidden = !!sampleNs;
+  const dk = document.getElementById("aiKey"); if (dk) dk.style.display = sampleNs ? "none" : "";
+}
+async function ai(prompt, onText){
+  if (sampleNs) {
+    const r = await sampleNs(prompt, {onText: onText ? (x => onText(x.text)) : undefined, cache:false});
+    return r.text;
+  }
+  const key = ($("#tutorKeyIn") && $("#tutorKeyIn").value.trim()) || (document.getElementById("aiKey") && document.getElementById("aiKey").value.trim());
+  if (!key) throw new Error("AI is not connected here. Paste a free Gemini API key (from Google AI Studio) in the key box to use it.");
+  const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent", {method:"POST", headers:{"Content-Type":"application/json","x-goog-api-key":key}, body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  const j = await res.json();
+  if (!res.ok) throw new Error((j.error && j.error.message) || ("Request failed with status " + res.status));
+  const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text).join("").trim();
+  if (onText) onText(t);
+  return t;
+}
+async function saveFile(name, text, mime){
+  if (dlNs) {
+    try { await dlNs.save({filename:name, data:text}); return true; }
+    catch (e) { if (e && e.code === "declined") return false; toast("Download isn’t available here. Use Copy instead."); return false; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:mime||"text/plain"})); a.download = name; a.click(); return true;
+}
+async function copy(text, done){ try { await navigator.clipboard.writeText(text); toast(done || "Copied"); } catch (e) { toast("Couldn’t copy. Select the text and copy it manually."); } }
+window.CA = {ai, saveFile, inClaude, hasAI: () => !!sampleNs,
+  onDashboard(){ S.dash = (S.dash||0) + 1; commit(); }};
+
+/* =============== ROUTER =============== */
+const VIEWS = ["home","courses","prompts","quizzes","projects","progress","tutor","dashboard"];
+let openLesson = null, openQuiz = null;
+function route(){
+  let h = location.hash.slice(1); if (!VIEWS.includes(h)) h = "home";
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + h));
+  document.querySelectorAll("header.top nav a").forEach(a => { if (a.getAttribute("href") === "#" + h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  if (h !== "courses") openLesson = null;
+  if (h !== "quizzes") openQuiz = null;
+  ({home:renderHome, courses:renderCourses, prompts:renderPrompts, quizzes:renderQuizzes, projects:renderProjects, progress:renderProgress, tutor:renderTutor, dashboard:()=>{}})[h]();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* =============== HOME =============== */
+function renderHome(){
+  const next = allLessons.find(l => !S.lessons[l.id]);
+  const pct = Math.round(lessonsDone() / allLessons.length * 100);
+  $("#continueCard").innerHTML = next
+    ? `<span class="k">${lessonsDone() ? "Continue where you left off" : "Start here"}</span><h2>${esc(next.title)}</h2><span class="k">${esc(next.mod.title)}, ${next.mins} min</span><div class="bar" aria-label="Course progress ${pct}%"><i style="width:${pct}%"></i></div><span class="k">${lessonsDone()} of ${allLessons.length} lessons done</span><button class="btn" data-open="${next.id}">${lessonsDone() ? "Continue lesson" : "Start first lesson"}</button>`
+    : `<span class="k">All lessons complete</span><h2>You finished every course</h2><div class="bar"><i style="width:100%"></i></div><a class="btn" href="#projects">Try a mini project</a>`;
+  const e = earned();
+  $("#homeStats").innerHTML = [
+    ["Lessons done", `${lessonsDone()}/${allLessons.length}`],
+    ["Badges earned", `${e.size}/${BADGES.length}`],
+    ["AI shortcuts learned", promptsLearned()],
+    ["Day streak", streak()]
+  ].map(([l,v]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div></div>`).join("");
+  const C = [
+    ["#courses","Courses","Four short modules: Excel, AI + Excel, Canva and a capstone. 12 lessons in total.","table"],
+    ["#prompts","AI shortcuts","16 ready-made prompts for formulas, analysis, writing and design.","bolt"],
+    ["#tutor","AI tutor","Ask any Excel, AI or Canva question and get a step-by-step answer.","spark"],
+    ["#quizzes","Quizzes","Test yourself after each module. Score 75% to earn a badge.","check"],
+    ["#projects","Mini projects","Four real tasks, from an expense tracker to a pitch deck.","box"],
+    ["#dashboard","Dashboard Builder","Upload a spreadsheet and get charts, insights and the Excel formulas.","chart"],
+    ["#progress","My progress","Track lessons, scores and badges, and share your record with your mentor.","flag"]
+  ];
+  $("#homeCards").innerHTML = C.map(([h,t,d,i]) => `<a class="card" href="${h}" style="text-decoration:none;color:inherit"><span style="color:var(--brand)">${svgI(i)}</span><h3>${t}</h3><p class="muted">${d}</p></a>`).join("");
+}
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-open]"); if (!b) return;
+  openLesson = b.dataset.open; if (location.hash !== "#courses") location.hash = "courses"; else renderCourses();
+});
+
+/* =============== COURSES =============== */
+function renderCourses(){
+  const body = $("#coursesBody");
+  if (openLesson) {
+    const i = allLessons.findIndex(l => l.id === openLesson), L = allLessons[i];
+    const done = !!S.lessons[L.id], prev = allLessons[i-1], next = allLessons[i+1];
+    body.innerHTML = `<div class="lesson">
+      <button class="back" id="backC">← All courses</button>
+      <p class="tag" style="margin-top:14px">${esc(L.mod.title)}, lesson ${L.mod.lessons.findIndex(x => x.id === L.id)+1} of 3, ${L.mins} min</p>
+      <h1>${esc(L.title)}</h1>
+      ${L.body.map(p => `<p>${esc(p)}</p>`).join("")}
+      <h3>Key steps</h3><ul>${L.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <div class="box try"><h3 style="margin-top:0">Try it</h3><p style="margin:0">${esc(L.tryit)}</p></div>
+      <div class="box"><h3 style="margin-top:0">Ask AI</h3><div class="promptbox"><q>${esc(L.prompt)}</q></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="cpL">Copy prompt</button><button class="btn" id="askL">Ask the AI tutor</button></div></div>
+      <div class="lesson-nav">
+        <div>${prev ? `<button class="btn" data-open="${prev.id}">Previous</button>` : ""}</div>
+        <div style="display:flex;gap:8px">
+          <button class="btn ${done ? "" : "primary"}" id="markL">${done ? "Completed ✓" : "Mark as complete"}</button>
+          ${next ? `<button class="btn" data-open="${next.id}">Next lesson</button>` : `<a class="btn" href="#quizzes">Take the quizzes</a>`}
+        </div>
+      </div></div>`;
+    $("#backC").onclick = () => { openLesson = null; renderCourses(); window.scrollTo(0,0); };
+    $("#cpL").onclick = () => copy(L.prompt, "Prompt copied");
+    $("#askL").onclick = () => { pendingQ = L.prompt; location.hash = "tutor"; };
+    $("#markL").onclick = () => { S.lessons[L.id] = !S.lessons[L.id]; commit(); renderCourses(); };
+    window.scrollTo(0,0);
+    return;
+  }
+  body.innerHTML = `<div class="hub-head"><div><h1>Courses</h1><p class="muted">Four modules built on commerce data. Each lesson takes 8 to 20 minutes and ends with a task and a ready-made AI prompt.</p></div><span class="pill">${lessonsDone()} of ${allLessons.length} lessons done</span></div>` +
+   MODULES.map((m, k) => { const d = modDone(m); return `<div class="module">
+     <div class="module-head"><div><h2>Module ${k+1}: ${esc(m.title)}</h2><p class="muted" style="font-size:14px">${esc(m.blurb)}</p></div>
+     <div style="min-width:160px"><div class="tag" style="margin-bottom:4px">${d} of 3 done</div><div class="bar"><i style="width:${d/3*100}%"></i></div></div></div>
+     <div class="lesson-list">${m.lessons.map(l => `<button class="lrow" data-open="${l.id}"><span class="tick ${S.lessons[l.id]?"done":""}">${S.lessons[l.id]?"✓":""}</span><span class="t">${esc(l.title)}</span><span class="tag">${l.mins} min</span></button>`).join("")}</div></div>`; }).join("");
+}
+
+/* =============== PROMPTS =============== */
+let pCat = "All", pQ = "";
+function renderPrompts(){
+  const cats = ["All", ...new Set(PROMPTS.map(p => p[0]))];
+  $("#promptCats").innerHTML = cats.map(c => `<button class="chipbtn" aria-pressed="${c===pCat}" data-cat="${c}">${c}</button>`).join("");
+  $("#promptCount").textContent = `${promptsLearned()} of ${PROMPTS.length} learned`;
+  const list = PROMPTS.map((p, i) => ({p, i})).filter(({p}) => (pCat === "All" || p[0] === pCat) && (!pQ || (p[1]+" "+p[2]).toLowerCase().includes(pQ)));
+  $("#promptList").innerHTML = list.length ? list.map(({p, i}) => `<div class="card pcard"><span class="pill grey" style="align-self:flex-start">${p[0]}</span><h3>${esc(p[1])}</h3><div class="ptext">${esc(p[2])}</div>
+     <div class="actions"><button class="btn" data-cp="${i}">Copy</button><button class="btn" data-ask="${i}">Ask tutor</button><button class="btn ${S.prompts[i]?"primary":""}" data-learn="${i}">${S.prompts[i]?"Learned ✓":"Mark as learned"}</button></div></div>`).join("")
+    : `<p class="muted">No prompts match “${esc(pQ)}”. Try another word or choose All.</p>`;
+}
+$("#promptSearch").addEventListener("input", e => { pQ = e.target.value.trim().toLowerCase(); renderPrompts(); });
+$("#v-prompts").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.cat) { pCat = t.dataset.cat; renderPrompts(); }
+  if (t.dataset.cp) copy(PROMPTS[+t.dataset.cp][2], "Prompt copied");
+  if (t.dataset.ask) { pendingQ = PROMPTS[+t.dataset.ask][2]; location.hash = "tutor"; }
+  if (t.dataset.learn) { const i = +t.dataset.learn; S.prompts[i] = !S.prompts[i]; commit(); renderPrompts(); }
+});
+
+/* =============== QUIZZES =============== */
+function renderQuizzes(){
+  const body = $("#quizBody");
+  if (openQuiz) {
+    const m = MODULES.find(x => x.id === openQuiz), Q = QUIZ[m.id];
+    body.innerHTML = `<button class="back" id="backQ">← All quizzes</button><h1 style="margin:12px 0 4px">Quiz: ${esc(m.title)}</h1><p class="muted" style="margin-bottom:16px">5 questions. Score 75% or more to earn the Quiz Ace badge.</p>
+      <form id="quizForm">${Q.map((q, i) => `<div class="q"><fieldset><legend>${i+1}. ${esc(q.q)}</legend>${q.o.map((o, j) => `<label class="opt" data-q="${i}" data-o="${j}"><input type="radio" name="q${i}" value="${j}" required> <span>${esc(o)}</span></label>`).join("")}<div class="explain" id="ex${i}" hidden></div></fieldset></div>`).join("")}
+      <div id="quizResult" class="panel" hidden style="margin-bottom:12px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="submit" id="submitQ">Submit answers</button><button class="btn" type="button" id="practiceQ">Generate 3 practice questions with AI</button></div></form>
+      <div class="box" id="practiceOut" hidden style="white-space:pre-wrap"></div>`;
+    $("#backQ").onclick = () => { openQuiz = null; renderQuizzes(); };
+    $("#quizForm").onsubmit = ev => {
+      ev.preventDefault(); let right = 0;
+      Q.forEach((q, i) => {
+        const v = +new FormData(ev.target).get("q" + i); if (v === q.a) right++;
+        document.querySelectorAll(`.opt[data-q="${i}"]`).forEach(l => { const o = +l.dataset.o; l.classList.toggle("right", o === q.a); l.classList.toggle("wrong", o === v && v !== q.a); });
+        const ex = $("#ex" + i); ex.hidden = false; ex.textContent = (v === q.a ? "Correct. " : "Not quite. ") + q.e;
+      });
+      const pct = Math.round(right / Q.length * 100);
+      S.quiz[m.id] = Math.max(S.quiz[m.id] || 0, pct); commit();
+      const r = $("#quizResult"); r.hidden = false;
+      r.innerHTML = `<div class="score">${pct}%</div><p>${right} of ${Q.length} correct. ${pct >= 75 ? "Well done, you passed." : "Review the lesson notes and try again; you need 75% to pass."} Best score: ${S.quiz[m.id]}%.</p>`;
+      $("#submitQ").textContent = "Try again"; $("#submitQ").type = "button"; $("#submitQ").onclick = () => renderQuizzes();
+      r.scrollIntoView({behavior:"smooth", block:"center"});
+    };
+    $("#practiceQ").onclick = async () => {
+      const out = $("#practiceOut"); out.hidden = false; out.textContent = "Writing practice questions...";
+      const p = `You are a quiz writer for B.Com students in India. Write 3 new multiple-choice questions (A–D) on "${m.title}", covering: ${m.lessons.map(l => l.title).join("; ")}. Use commerce examples with rupee amounts. After all three, give the answers with a one-line explanation each. Plain text, no markdown symbols.`;
+      try { await ai(p, t => { out.textContent = t; }); } catch (e) { out.textContent = e.message || "AI is unavailable right now."; }
+    };
+    return;
+  }
+  body.innerHTML = `<div class="hub-head"><div><h1>Quizzes</h1><p class="muted">One quiz per module. Your best score is saved, and AI can write extra practice questions.</p></div></div>
+    <div class="cards">${MODULES.map((m, k) => { const b = S.quiz[m.id]; return `<div class="card"><span class="tag">Module ${k+1}</span><h3>${esc(m.title)}</h3><p class="muted">5 questions</p>
+      <div class="foot">${b != null ? `<span class="pill ${b>=75?"":"grey"}">Best: ${b}%</span>` : `<span class="pill grey">Not taken</span>`}<button class="btn primary" data-quiz="${m.id}">${b != null ? "Retake" : "Start quiz"}</button></div></div>`; }).join("")}</div>`;
+}
+$("#v-quizzes").addEventListener("click", e => { const t = e.target.closest("[data-quiz]"); if (t) { openQuiz = t.dataset.quiz; renderQuizzes(); window.scrollTo(0,0); } });
+
+/* =============== PROJECTS =============== */
+function renderProjects(){
+  $("#projectList").innerHTML = PROJECTS.map(p => { const st = S.steps[p.id] || []; const n = p.steps.filter((_, i) => st[i]).length; return `<div class="card">
+    <div style="display:flex;justify-content:space-between;gap:8px"><span class="pill grey">${p.level}</span>${projDone(p) ? `<span class="pill">Completed ✓</span>` : `<span class="tag">${n} of ${p.steps.length} steps</span>`}</div>
+    <h3>${esc(p.title)}</h3><p class="muted">${esc(p.brief)}</p>
+    <ul class="steps">${p.steps.map((s, i) => `<li><label><input type="checkbox" data-p="${p.id}" data-i="${i}" ${st[i]?"checked":""}><span>${esc(s)}</span></label></li>`).join("")}</ul>
+    <div class="foot">${p.sample ? `<button class="btn" data-sample-open="${p.sample}">Open dataset in Dashboard Builder</button>` : `<a class="btn" href="#tutor">Ask the AI tutor</a>`}</div></div>`; }).join("");
+}
+$("#v-projects").addEventListener("change", e => {
+  const c = e.target; if (!c.dataset.p) return;
+  const arr = S.steps[c.dataset.p] = S.steps[c.dataset.p] || [];
+  arr[+c.dataset.i] = c.checked; commit(); renderProjects();
+});
+$("#v-projects").addEventListener("click", e => {
+  const t = e.target.closest("[data-sample-open]"); if (!t) return;
+  location.hash = "dashboard"; setTimeout(() => window.DB && window.DB.loadSample(t.dataset.sampleOpen), 30);
+});
+
+/* =============== PROGRESS =============== */
+function progRow(){
+  const cols = ["name","date","lessons_done","lessons_total", ...MODULES.map(m => m.id+"_lessons"), ...MODULES.map(m => m.id+"_quiz_best"), "prompts_learned","projects_done","dashboards_built","badges","day_streak","active_days"];
+  const vals = [S.name || "(add your name)", today(), lessonsDone(), allLessons.length, ...MODULES.map(modDone), ...MODULES.map(m => S.quiz[m.id] ?? ""), promptsLearned(), PROJECTS.filter(projDone).length, S.dash||0, earned().size, streak(), S.days.length];
+  const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g,'""')}"` : v;
+  return cols.join(",") + "\n" + vals.map(q).join(",");
+}
+function renderProgress(){
+  $("#stuName").value = S.name || "";
+  const e = earned();
+  $("#progStats").innerHTML = [
+    ["Overall", Math.round(lessonsDone()/allLessons.length*100) + "%", `${lessonsDone()} of ${allLessons.length} lessons`],
+    ["Badges", `${e.size}/${BADGES.length}`, "earned so far"],
+    ["Mini projects", PROJECTS.filter(projDone).length + "/" + PROJECTS.length, "completed"],
+    ["Day streak", streak(), `${S.days.length} active day${S.days.length===1?"":"s"} in total`]
+  ].map(([l,v,s]) => `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`).join("");
+  $("#progModules").innerHTML = MODULES.map(m => { const d = modDone(m); return `<div class="mrow"><span>${esc(m.title)}</span><div class="bar"><i style="width:${d/3*100}%"></i></div><b>${d}/3</b></div>`; }).join("");
+  $("#progQuiz").innerHTML = MODULES.map(m => { const b = S.quiz[m.id]; return `<div class="mrow"><span>${esc(m.title)}</span><div class="bar"><i style="width:${b||0}%;${b!=null&&b<75?"background:var(--series-2)":""}"></i></div><b>${b!=null?b+"%":"–"}</b></div>`; }).join("") + `<p class="tag" style="margin-top:8px">Pass mark 75%. Orange bars are below the pass mark.</p>`;
+  $("#badgeGrid").innerHTML = BADGES.map(b => { const on = e.has(b.id); return `<div class="badge ${on?"":"locked"}"><div class="medal">${svgI(b.icon, 28)}</div><h3>${esc(b.name)}</h3><p class="muted">${on ? "Earned" : esc(b.desc)}</p></div>`; }).join("");
+  $("#progCsv").textContent = progRow();
+  $("#dlCsv").hidden = inClaude && !dlNs;
+}
+$("#stuName").addEventListener("change", e => { S.name = e.target.value.trim().slice(0, 80); save(); renderProgress(); });
+$("#copyCsv").onclick = () => copy(progRow(), "Progress row copied");
+$("#dlCsv").onclick = () => saveFile(`commerceai_progress_${(S.name||"student").replace(/[^\w-]+/g,"_")}.csv`, progRow(), "text/csv");
+$("#resetProg").onclick = () => {
+  const b = $("#resetProg");
+  if (b.dataset.confirm) { const n = S.name; S = blank(); S.name = n; save(); lastEarned = earned(); delete b.dataset.confirm; b.textContent = "Reset my progress"; renderProgress(); toast("Progress reset"); }
+  else { b.dataset.confirm = "1"; b.textContent = "Click again to confirm reset"; setTimeout(() => { delete b.dataset.confirm; b.textContent = "Reset my progress"; }, 4000); }
+};
+
+/* =============== TUTOR =============== */
+const chat = []; let pendingQ = null, busy = false;
+const STARTERS = ["Why does my SUMIFS return 0?","Explain XLOOKUP with a sales example","How do I group dates by month in a PivotTable?","How should I lay out a one-page report in Canva?","What is the difference between gross and net profit?"];
+function bubble(role, text){ const d = document.createElement("div"); d.className = "msg " + (role === "me" ? "me" : "ai"); d.textContent = text; $("#msgs").appendChild(d); $("#msgs").scrollTop = 1e9; return d; }
+function renderTutor(){
+  refreshKeyRow();
+  $("#starters").innerHTML = STARTERS.map(s => `<button class="chipbtn" data-st="${esc(s)}">${esc(s)}</button>`).join("");
+  if (!$("#msgs").children.length) bubble("ai", "Hi! I’m your CommerceAI tutor. Ask me about Excel formulas, PivotTables, AI prompts, Canva layouts or any commerce concept. I’ll explain step by step, and you should always test my answer on your own data.");
+  if (pendingQ) { $("#chatIn").value = pendingQ; pendingQ = null; $("#chatIn").focus(); }
+}
+$("#starters").addEventListener("click", e => { const t = e.target.closest("[data-st]"); if (t) { $("#chatIn").value = t.dataset.st; send(); } });
+$("#chatIn").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
+$("#chatForm").addEventListener("submit", e => { e.preventDefault(); send(); });
+async function send(){
+  const q = $("#chatIn").value.trim(); if (!q || busy) return;
+  busy = true; $("#chatSend").disabled = true; $("#chatIn").value = "";
+  bubble("me", q); chat.push(["Student", q]);
+  const out = bubble("ai", "Thinking...");
+  const prompt = "You are CommerceAI Tutor, a friendly tutor for B.Com students at an Indian university. Teach Excel, AI prompting, Canva and commerce concepts. Answer in plain English in under 180 words, step by step, using Indian commerce examples (rupees, GST, regions of Gujarat) where helpful. Put Excel formulas on their own line. Never invent facts about a student's data; tell them to verify formulas on a few rows. Do not use markdown symbols such as ** or #.\n\nConversation so far:\n" + chat.slice(-10).map(([r, t]) => r + ": " + t).join("\n") + "\nTutor:";
+  try { const t = await ai(prompt, x => { out.textContent = x; $("#msgs").scrollTop = 1e9; }); out.textContent = t || out.textContent; chat.push(["Tutor", t]); touch(); save(); }
+  catch (e) { out.textContent = (e && e.code === "rate_limited") ? "Too many questions at once. Wait a minute and try again." : (e && e.message) || "The tutor is unavailable right now."; chat.pop(); }
+  busy = false; $("#chatSend").disabled = false;
+}
+
+/* =============== INSTALL AS APP =============== */
+{
+  const btn = $("#installBtn"); let deferred = null, desk = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.textContent = "Install app"; btn.hidden = false; });
+  window.addEventListener("appinstalled", () => { btn.hidden = true; toast("CommerceAI Lab installed as an app"); });
+  if (inClaude) {
+    window.claude.use("desktop").then(async d => {
+      if (!d || !d.install) return; desk = d;
+      try { const st = await d.install.state();
+        if (st === "available") { btn.textContent = "Install app"; btn.hidden = false; }
+        else if (st === "installed" && d.install.open) { btn.textContent = "Open app"; btn.hidden = false; }
+      } catch (e) {}
+    }).catch(() => {});
+  }
+  btn.addEventListener("click", async () => {
+    try {
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; return; }
+      if (desk) { if (btn.textContent === "Open app" && desk.install.open) await desk.install.open(); else await desk.install.request(); }
+    } catch (e) { toast("Install was not completed."); }
+  });
+}
+
+/* =============== START =============== */
+touch(); save();
+route();
+})();
+
+</script>
+</body>
+</html>
