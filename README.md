@@ -68,9 +68,9 @@ See [documentation/user-guide.pdf](documentation/user-guide.pdf) for a step-by-s
 CommerceAI-Lab/
 ├── README.md
 ├── index.html                    (opens the website on GitHub Pages)
-├── project-report.pdf / .docx    (AICW project report)
+├── project-report.pdf            (AICW project report)
 ├── presentation.pptx / .pdf      (AICW project presentation)
-├── project-synopsis.pdf / .docx  (AICW project synopsis)
+├── project-synopsis.pdf          (AICW project synopsis)
 ├── implementation/
 │   ├── website/                  (the website: index.html, app manifest, icons, vendor/)
 │   ├── sample-data/              (test CSV and Excel files)
