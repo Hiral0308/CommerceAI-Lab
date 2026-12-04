@@ -5,7 +5,7 @@
 AICW Fellowship Project (Phase 1, 2026) by Hiral Nayan Patel, Faculty of Commerce, The Maharaja Sayajirao University of Baroda
 
 **Live website:** https://hiral0308.github.io/CommerceAI-Lab/implementation/website/
-**Demo video:** embedded in the project presentation ([presentation.pptx](presentation.pptx), slide 10)
+**Project video (with verbal explanation):** [project-video.mp4](project-video.mp4)
 
 ![CommerceAI Lab dashboard](screenshots/09-dashboard.png)
 
@@ -68,6 +68,7 @@ CommerceAI-Lab/
 ├── project-report.pdf        (Project Report)
 ├── presentation.pptx         (Project PPT, with the demo video on slide 10)
 ├── project-synopsis.pdf      (Project Synopsis)
+├── project-video.mp4         (Recorded project video with verbal explanation)
 ├── implementation/           (Project Implementation)
 │   ├── website/              (the CommerceAI Lab website)
 │   ├── sample-data/          (test CSV and Excel files)
