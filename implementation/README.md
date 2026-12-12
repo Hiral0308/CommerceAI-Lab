@@ -23,10 +23,11 @@ Progress is stored in the browser's localStorage under the key `commerceai-lab-v
 
 | Step | What the code does | Function in `website/index.html` |
 |---|---|---|
-| Read | Parses CSV (comma, semicolon or tab) or Excel (SheetJS) | `parseCSV`, `readFile` |
-| Detect | Profiles columns as date, number, category or text; picks date, amount and group columns | `profile`, `guess` |
+| Read | Parses CSV (comma, semicolon or tab) or Excel (SheetJS, any sheet); finds the header row even below title lines | `parseCSV`, `gridToRows`, `readFile` |
+| Detect | Profiles columns as date, number, category or text, with examples, blanks and cleaning notes; picks value, calculation, date and group columns | `profile`, `guess` |
+| Show the data | Dataset view: column table with "used for", first rows as in the file, statistics for every number column | `renderDataset` |
 | Clean | Converts ₹, commas, Rs/INR, brackets, DD/MM/YYYY, 15-Apr-25 and Excel serial dates | `toNum`, `toDate` |
-| Analyse | Monthly totals, group totals, KPIs for the current filters | `monthly`, `groupSum`, `render` |
+| Analyse | Sum, Average or Count by month and by group, KPIs for the current filters, "built from" captions, click-to-filter | `aggr`, `monthly`, `groupSum`, `render`, `setFilters` |
 | Explain | Insight rules: peaks, half-on-half growth, spikes above 1.5 standard deviations, top-group share, fastest-growing group, budget variance | `insights` |
 | Teach | Writes the matching Excel formulas using the real column letters | `excelSteps` |
 | Draw | SVG line and bar charts with hover tooltips | `lineChart`, `barChart` |
@@ -37,6 +38,11 @@ Progress is stored in the browser's localStorage under the key `commerceai-lab-v
 - Built-in samples, generated inside the page: sales register (1,200 invoices), business expense book (207 entries) and student club budget vs spend (57 rows). For a direct link to a sample, add `?sample=sales`, `?sample=expenses` or `?sample=fees` to the website address.
 - `sample-data/ledger_ddmmyyyy_sample.csv`: a ledger with DD/MM/YYYY dates and comma-formatted rupee amounts.
 - `sample-data/branch_revenue_sample.xlsx`: an Excel file with monthly revenue for two branches.
+- `sample-data/shop_sales_demo.csv`: a shop's bill register, 286 rows, DD/MM/YYYY dates and amounts like "6,120".
+- `sample-data/student_marks.csv`: marks of 60 students in 4 subjects (no dates; the dashboard uses Average).
+- `sample-data/stock_workbook.xlsx`: a two-sheet workbook with title lines above the header row.
+- `sample-data/survey.csv`: a survey with no number columns (the dashboard counts rows).
+- Each built-in example can also be downloaded as CSV from the upload screen and uploaded back.
 
 ## AI set-up (optional)
 

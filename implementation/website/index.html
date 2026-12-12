@@ -141,6 +141,38 @@ table.data td.num,table.data th.num{text-align:right}
 .table-wrap{max-height:320px;overflow:auto;border:1px solid var(--rule);border-radius:var(--radius-sm);margin-top:10px}
 details summary{cursor:pointer;font-family:var(--font-head);font-weight:700;font-size:16px}
 
+/* dataset view */
+[hidden]{display:none!important}
+.ds-panel{margin-bottom:12px}
+.ds-panel h2,.step-h{font-size:18px}
+.ds-source{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:6px;font-size:14px;color:var(--ink-2)}
+.ds-source b{color:var(--ink);font-weight:600}
+.ds-tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--rule);color:var(--ink-2)}
+.ds-tag.example{background:#fff4d6;border-color:#e8c56a;color:#6b4e00}
+.ds-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:14px}
+.ds-grid>*{min-width:0}
+.ds-grid h3{font-family:var(--font-body);font-size:14px;font-weight:600;color:var(--ink)}
+table.cols td .use{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+table.cols td.t{white-space:nowrap}
+table.cols td .ex{color:var(--ink-2)}
+table.cols td .fix{display:block;font-size:12px;color:var(--ink-3)}
+.ds-skip{margin-top:8px;font-size:13px;color:var(--ink-2)}
+.ds-sheet{margin-top:10px;max-width:300px}
+.example-banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff4d6;border:1px solid #e8c56a;color:#4d3800;border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;font-size:14px}
+.built{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+.built b{color:var(--ink-2);font-weight:600}
+.kpi .from{font-size:12px;color:var(--ink-3);margin-top:6px;border-top:1px dashed var(--rule);padding-top:6px}
+.step-h{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
+.step-h .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:13px;font-weight:700}
+.step-h small{font-family:var(--font-body);font-weight:400;font-size:13px;color:var(--ink-2)}
+.filters .btn{padding:6px 12px;font-size:13px}
+.sample-row{display:flex;gap:6px;align-items:stretch}
+.sample-row .sample{flex:1}
+.sample-dl{border:1px solid var(--rule);background:var(--surface);border-radius:var(--radius-sm);padding:0 10px;font-size:12.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.sample-dl:hover{border-color:var(--brand);color:var(--brand)}
+.chart .bar{cursor:pointer}
+.chart circle.pt{cursor:pointer}
+@media (max-width:900px){.ds-grid{grid-template-columns:1fr}}
 footer{padding:24px 0 40px;color:var(--ink-3);font-size:13px}
 
 @media (max-width:900px){
@@ -390,27 +422,28 @@ pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8
   <section id="intro" class="intro">
     <div>
       <h1>Turn a spreadsheet into a dashboard in one step</h1>
-      <p class="lead">Upload your sales, expense or budget data. You get charts, filters and plain-English findings, plus the Excel formulas to rebuild every number yourself. No Power BI needed.</p>
+      <p class="lead">Upload any table of data: sales, expenses, fees, marks, stock or survey results. You get KPIs, charts, filters and plain-English findings, plus the Excel formulas to rebuild every number yourself. No Power BI needed.</p>
       <ul class="how">
-        <li><span class="stepnum">1</span><span><b>Add your data.</b> A CSV or Excel file with a date column and an amount column.</span></li>
-        <li><span class="stepnum">2</span><span><b>Check the columns.</b> The builder guesses which column is which; change any guess in one click.</span></li>
-        <li><span class="stepnum">3</span><span><b>Read and share.</b> Filter, read the findings, then save the dashboard as a PDF.</span></li>
+        <li><span class="stepnum">1</span><span><b>Upload any table.</b> A CSV or Excel file with a header row: sales, expenses, fees, marks, stock or survey data.</span></li>
+        <li><span class="stepnum">2</span><span><b>See your data.</b> The builder shows every column it found, how it read it, and which chart uses it.</span></li>
+        <li><span class="stepnum">3</span><span><b>Explore the results.</b> KPIs, charts and findings update as you change columns, filters or click a bar.</span></li>
       </ul>
     </div>
     <div class="ledger">
       <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV or Excel file">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
-        <strong>Drop a file here or choose one</strong>
-        <div class="small">CSV, XLSX or XLS. Your file stays in this browser and is never uploaded.</div>
+        <strong>Upload your CSV or Excel file</strong>
+        <div class="small">Drop it here or click to choose. CSV, XLSX or XLS. The file is read in this browser and is never sent to a server.</div>
         <input type="file" id="file" accept=".csv,.xlsx,.xls,text/csv" hidden>
       </div>
       <div class="samples">
-        <h3>No data to hand? Try a sample</h3>
+        <h3>No file yet? Open an example, or download it as CSV and upload it yourself</h3>
         <div class="sample-list">
-          <button class="sample" data-sample="sales">Sales register, FY 2025-26 <span>1,200 invoices</span></button>
-          <button class="sample" data-sample="expenses">Business expense book <span>12 months</span></button>
-          <button class="sample" data-sample="fees">Student club budget vs spend <span>Budget and actuals</span></button>
+          <div class="sample-row"><button class="sample" data-sample="sales">Sales register, FY 2025-26 <span>1,200 rows</span></button><button class="sample-dl" data-dl="sales" aria-label="Download the sales register as CSV">CSV</button></div>
+          <div class="sample-row"><button class="sample" data-sample="expenses">Business expense book <span>12 months</span></button><button class="sample-dl" data-dl="expenses" aria-label="Download the expense book as CSV">CSV</button></div>
+          <div class="sample-row"><button class="sample" data-sample="fees">Student club budget vs spend <span>Budget and actuals</span></button><button class="sample-dl" data-dl="fees" aria-label="Download the club budget as CSV">CSV</button></div>
         </div>
+        <p class="note">Examples are synthetic practice data, generated in your browser.</p>
       </div>
       <div class="err" id="err" role="alert"></div>
     </div>
@@ -426,23 +459,53 @@ pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8
       <div class="actions">
         <button class="btn" id="btnCsv">Download summary (CSV)</button>
         <button class="btn" id="btnPrint">Save as PDF</button>
-        <button class="btn primary" id="btnNew">Use different data</button>
+        <button class="btn primary" id="btnNew">Upload another file</button>
       </div>
     </div>
 
+    <div class="example-banner" id="exBanner" hidden>
+      <span>You are viewing a synthetic <b>example</b> dataset. Upload your own CSV or Excel file to build the dashboard from your data.</span>
+      <button class="btn primary" id="btnUpload2">Upload my file</button>
+    </div>
+
+    <h2 class="step-h"><span class="n">1</span>Your dataset <small>exactly what the dashboard is built from</small></h2>
+    <div class="panel ds-panel" id="dsPanel">
+      <div class="ds-source" id="dsSource"></div>
+      <div class="ds-sheet field" id="dsSheetWrap" hidden><label for="dsSheet">Sheet in this workbook</label><select id="dsSheet"></select></div>
+      <div class="ds-grid">
+        <div>
+          <h3>Columns found and how they were read</h3>
+          <div class="table-wrap" style="max-height:460px"><table class="data cols" id="colTable"></table></div>
+          <p class="ds-skip" id="dsSkip"></p>
+        </div>
+        <div>
+          <h3>First rows, exactly as in the file</h3>
+          <div class="table-wrap" style="max-height:300px"><table class="data" id="rawTable"></table></div>
+          <h3 style="margin-top:14px">Quick statistics for every number column</h3>
+          <div class="table-wrap" style="max-height:200px"><table class="data" id="statTable"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="step-h"><span class="n">2</span>Choose what to analyse <small>change any column and every KPI and chart rebuilds</small></h2>
     <div class="panel mapping" id="mapping">
+      <div class="field"><label for="mVal">Value column</label><select id="mVal"></select></div>
+      <div class="field"><label for="mAgg">Calculate</label><select id="mAgg"><option value="sum">Sum</option><option value="avg">Average</option><option value="count">Count of rows</option></select></div>
       <div class="field"><label for="mDate">Date column</label><select id="mDate"></select></div>
-      <div class="field"><label for="mVal">Amount column</label><select id="mVal"></select></div>
       <div class="field"><label for="mCat">Group by</label><select id="mCat"></select></div>
       <div class="field"><label for="mCat2">Then by</label><select id="mCat2"></select></div>
-      <p class="hint">The builder picked these columns automatically. Change any of them and the dashboard updates.</p>
+      <div class="field"><label for="mCur">Show values as</label><select id="mCur"><option value="1">Rupees (₹)</option><option value="0">Plain numbers</option></select></div>
+      <p class="hint" id="mapHint">The builder picked these columns automatically from your file.</p>
     </div>
+
+    <h2 class="step-h"><span class="n">3</span>Results <small>click a bar or a month to filter; the data table at the bottom shows the rows behind every number</small></h2>
 
     <div class="filters" id="filters">
       <div class="field"><label for="fFrom">From month</label><select id="fFrom"></select></div>
       <div class="field"><label for="fTo">To month</label><select id="fTo"></select></div>
       <div class="field"><label for="fCat" id="fCatL">Filter</label><select id="fCat"></select></div>
       <div class="field"><label for="fCat2" id="fCat2L">Filter</label><select id="fCat2"></select></div>
+      <button class="btn" id="btnClear" type="button">Clear filters</button>
       <span class="chip" id="rowsShown"></span>
     </div>
 
@@ -452,6 +515,7 @@ pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8
       <div class="panel">
         <div class="chart-title"><h2 id="tTrend">Monthly trend</h2><span class="muted">Hover for values</span></div>
         <div class="chart" id="cTrend"></div>
+        <p class="built" id="bTrend"></p>
       </div>
       <div class="panel insights" id="insights">
         <h2>What the numbers say</h2>
@@ -466,8 +530,8 @@ pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8
     </div>
 
     <div class="grid2b">
-      <div class="panel"><div class="chart-title"><h2 id="tCat">By category</h2><span class="muted" id="sCat"></span></div><div class="chart" id="cCat"></div></div>
-      <div class="panel"><div class="chart-title"><h2 id="tCat2">By second group</h2><span class="muted" id="sCat2"></span></div><div class="chart" id="cCat2"></div></div>
+      <div class="panel"><div class="chart-title"><h2 id="tCat">By category</h2><span class="muted" id="sCat"></span></div><div class="chart" id="cCat"></div><p class="built" id="bCat"></p></div>
+      <div class="panel"><div class="chart-title"><h2 id="tCat2">By second group</h2><span class="muted" id="sCat2"></span></div><div class="chart" id="cCat2"></div><p class="built" id="bCat2"></p></div>
     </div>
 
     <div class="grid2b">
@@ -478,7 +542,7 @@ pre.csv{background:var(--surface-2);border:1px solid var(--rule);border-radius:8
       </div>
       <div class="panel">
         <details open>
-          <summary>Data table</summary>
+          <summary>Rows behind the numbers</summary>
           <p class="muted" style="font-size:13px;margin-top:4px" id="tableNote"></p>
           <div class="table-wrap"><table class="data" id="table"></table></div>
         </details>
@@ -503,6 +567,7 @@ function money(v, cur){
   const a = Math.abs(v), sign = v<0?"-":"";
   if(a>=1e7) return sign+s+(a/1e7).toFixed(2)+" Cr";
   if(a>=1e5) return sign+s+(a/1e5).toFixed(2)+" L";
+  if(a<100&&a%1) return sign+s+a.toFixed(2);
   return sign+s+inr.format(a);
 }
 function moneyShort(v,cur){
@@ -532,10 +597,7 @@ function parseCSV(text){
     else f+=c;
   }
   if(f!==""||row.length){ row.push(f); rows.push(row); }
-  const clean = rows.filter(r=>r.some(x=>x.trim()!==""));
-  if(clean.length<2) throw new Error("The file needs a header row and at least one row of data.");
-  const head = clean[0].map((h,i)=>h.trim()||("Column "+(i+1)));
-  return clean.slice(1).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]??"").trim()])));
+  return rows;
 }
 
 /* ---------- value parsing ---------- */
@@ -565,35 +627,59 @@ function toDate(v){
 }
 
 /* ---------- column detection ---------- */
+const nfmt = v => { const a=Math.abs(v); return (a<100&&v%1)?v.toFixed(2):inr.format(v); };
+function minMax(arr){ let a=Infinity,b=-Infinity; for(const v of arr){ if(v<a)a=v; if(v>b)b=v; } return [a,b]; }
 function profile(rows){
   const cols=Object.keys(rows[0]);
-  const sample=rows.slice(0,400);
   return cols.map(c=>{
-    const vals=sample.map(r=>r[c]).filter(v=>v!==""&&v!=null);
-    const n=vals.length||1;
-    const numShare=vals.filter(v=>!isNaN(toNum(v))).length/n;
-    const dateShare=vals.filter(v=>toDate(v)&&!(typeof v==="number"&&v<20000)&&!/^\d{1,4}(\.\d+)?$/.test(String(v).trim()) || (typeof v==="number"&&v>20000&&v<80000&&/date|day|month/i.test(c))).length/n;
-    const uniq=new Set(rows.map(r=>r[c])).size;
+    const all=rows.map(r=>r[c]);
+    const vals=all.filter(v=>v!=null&&String(v).trim()!=="");
+    const sample=vals.slice(0,400), n=sample.length||1;
+    const numShare=sample.filter(v=>!isNaN(toNum(v))).length/n;
+    const isDateVal=v=>(toDate(v)&&!(typeof v==="number"&&v<20000)&&!/^\d{1,4}(\.\d+)?$/.test(String(v).trim())) || (typeof v==="number"&&v>20000&&v<80000&&/date|day|month/i.test(c));
+    const dateShare=sample.filter(isDateVal).length/n;
+    const uniq=new Set(vals.map(v=>String(v).trim())).size;
     let type="text";
-    if(dateShare>=.8) type="date";
+    if(!vals.length) type="empty";
+    else if(dateShare>=.8) type="date";
     else if(numShare>=.9) type="number";
     else if(uniq>=2 && uniq<=40) type="category";
-    return {name:c,type,uniq};
+    const p={name:c,type,uniq,filled:vals.length,blank:all.length-vals.length,examples:[...new Set(vals.slice(0,60).map(v=>String(v).trim()))].slice(0,3),fix:[]};
+    if(type==="number"){
+      const cleaned=vals.filter(v=>typeof v==="string"&&/[,₹$€£()]|rs\.?|inr/i.test(v)).length;
+      const bad=vals.filter(v=>isNaN(toNum(v))).length;
+      if(cleaned) p.fix.push(`${inr.format(cleaned)} values had commas, ₹ or brackets removed`);
+      if(bad) p.fix.push(`${inr.format(bad)} values were not numbers and are skipped`);
+      const nums=vals.map(toNum).filter(v=>!isNaN(v)), [mn,mx]=minMax(nums);
+      p.stats={sum:nums.reduce((a,b)=>a+b,0),n:nums.length,min:mn,max:mx};
+    } else if(type==="date"){
+      const strs=vals.filter(v=>typeof v==="string").map(v=>v.trim());
+      if(strs.some(v=>/^\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}/.test(v))) p.fix.push("Read as DD/MM/YYYY (Indian format)");
+      if(strs.some(v=>/^\d{4}[-/.]\d{1,2}/.test(v))) p.fix.push("Read as YYYY-MM-DD");
+      if(strs.some(v=>/[A-Za-z]{3}/.test(v))) p.fix.push("Month names read as dates");
+      const serial=vals.filter(v=>typeof v==="number").length;
+      if(serial) p.fix.push(`Converted ${inr.format(serial)} Excel date numbers`);
+      const bad=vals.filter(v=>!toDate(v)).length;
+      if(bad) p.fix.push(`${inr.format(bad)} values were not dates`);
+    } else if(type!=="empty"){ p.fix.push(`${inr.format(uniq)} different values`); }
+    if(p.blank) p.fix.push(`${inr.format(p.blank)} blank cells`);
+    return p;
   });
 }
 function guess(prof, rows){
   const by=t=>prof.filter(p=>p.type===t);
   const dates=by("date"), nums=by("number"), cats=by("category");
   const date=(dates.find(p=>/date|month|day|period/i.test(p.name))||dates[0]||{}).name||"";
-  const idLike=p=>/(^|\s)(id|no|number|code|invoice|bill|qty|units|quantity|rate|year)(\s|$|\.)/i.test(p.name);
-  const preferred=/amount|sales|revenue|total|value|expense|spend|actual|net|paid/i;
-  let val=(nums.find(p=>preferred.test(p.name)&&!idLike(p)) || nums.filter(p=>!idLike(p)).sort((a,b)=>sum(rows,b.name)-sum(rows,a.name))[0] || nums[0] || {}).name || "";
+  const idLike=p=>/(^|\s|_)(id|no|number|code|invoice|bill|roll|qty|units|quantity|rate|year|pin|phone|mobile|sr|s\.no)(\s|$|\.|_)/i.test(p.name);
+  const preferred=/amount|sales|revenue|total|value|expense|spend|actual|net|paid|marks|score|profit|income|balance|cost|price/i;
+  const val=(nums.find(p=>preferred.test(p.name)&&!idLike(p)) || nums.filter(p=>!idLike(p)).sort((a,b)=>sum(rows,b.name)-sum(rows,a.name))[0] || nums[0] || {}).name || "";
   const catsSorted=cats.filter(p=>p.name!==date).sort((a,b)=>a.uniq-b.uniq);
-  const pref2=/category|product|item|head|type|region|zone|city|branch|mode|segment|channel/i;
+  const pref2=/category|product|item|head|type|region|zone|city|branch|mode|segment|channel|class|division|subject|department|state|gender|status/i;
   const cOrder=[...catsSorted.filter(p=>pref2.test(p.name)), ...catsSorted.filter(p=>!pref2.test(p.name))];
-  // put the one with more distinct values first (more interesting as main group)
   const top2=cOrder.slice(0,2).sort((a,b)=>b.uniq-a.uniq);
-  return {date,val,cat:(top2[0]||{}).name||"",cat2:(top2[1]||{}).name||""};
+  const curWords=/amount|sales|revenue|expense|spend|price|cost|budget|paid|salary|fee|income|profit|balance|debit|credit|₹|\brs\b|inr|value|total/i;
+  const avgLike=/marks|score|percent|%|rating|age\b|attendance|cgpa|gpa|grade point|rate|price|temperature/i;
+  return {date,val,agg:!val?"count":(avgLike.test(val)?"avg":"sum"),cat:(top2[0]||{}).name||"",cat2:(top2[1]||{}).name||"",cur:!!val&&curWords.test(val)};
 }
 const sum=(rows,c)=>rows.reduce((s,r)=>{const n=toNum(r[c]);return s+(isNaN(n)?0:Math.abs(n));},0);
 
@@ -654,17 +740,31 @@ const SAMPLES={
 };
 
 /* ---------- state ---------- */
-const S={name:"",cur:true,rows:[],prof:[],map:{},recs:[],months:[],f:{from:"",to:"",cat:"",cat2:""}};
+const toast=m=>{ if(window.CA&&window.CA.toast) window.CA.toast(m); };
+const S={name:"",cur:true,rows:[],prof:[],map:{},recs:[],months:[],src:{},skipped:0,f:{from:"",to:"",cat:"",cat2:""}};
+const cleanName = c => String(c||"").replace(/\s*\((₹|rs\.?|inr)\)/i,"").trim();
+const curOn = () => S.cur && S.map.agg!=="count";
+function measureLabel(){
+  const v=cleanName(S.map.val);
+  return S.map.agg==="count"?"Number of rows":S.map.agg==="avg"?`Average ${v.toLowerCase()}`:`Total ${v.toLowerCase()}`;
+}
+function measureFrom(){
+  return S.map.agg==="count"?"COUNT of rows":`${S.map.agg==="avg"?"AVERAGE":"SUM"} of “${esc(S.map.val)}”`;
+}
 
-function load(name,rows,cur){
-  if(!rows.length) throw new Error("No rows found in that file.");
-  S.name=name; S.rows=rows; S.cur=cur!==false;
+function load(name,rows,opts){
+  opts=opts||{};
+  rows=(rows||[]).filter(r=>Object.values(r).some(v=>v!=null&&String(v).trim()!==""));
+  if(!rows.length) throw new Error("No rows of data were found.");
+  S.name=name; S.rows=rows; S.src=opts;
   S.prof=profile(rows);
   const g=guess(S.prof,rows);
-  if(!g.val) throw new Error("No column of numbers was found. The builder needs at least one amount column.");
-  S.map=g;
+  S.map={date:g.date,val:g.val,agg:g.agg,cat:g.cat,cat2:g.cat2}; S.cur=opts.example?true:g.cur;
   fillMapping();
   rebuild();
+  $("#exBanner").hidden=!opts.example;
+  const sw=$("#dsSheetWrap");
+  if(opts.sheets&&opts.sheets.length>1){ sw.hidden=false; $("#dsSheet").innerHTML=opts.sheets.map(n=>`<option>${esc(n)}</option>`).join(""); $("#dsSheet").value=opts.sheet; } else sw.hidden=true;
   $("#intro").style.display="none"; $("#dash").style.display="block";
   $("#err").textContent="";
   window.scrollTo(0,0);
@@ -672,32 +772,45 @@ function load(name,rows,cur){
 }
 
 function fillMapping(){
-  const opts=(types,allowNone)=>(allowNone?['<option value="">None</option>']:[]).concat(S.prof.filter(p=>types.includes(p.type)).map(p=>`<option>${esc(p.name)}</option>`)).join("");
+  const opts=(types,allowNone,noneLabel)=>(allowNone?[`<option value="">${noneLabel||"None"}</option>`]:[]).concat(S.prof.filter(p=>types.includes(p.type)).map(p=>`<option>${esc(p.name)}</option>`)).join("");
+  const hasNum=S.prof.some(p=>p.type==="number");
   $("#mDate").innerHTML=opts(["date"],true);
-  $("#mVal").innerHTML=opts(["number"],false);
+  $("#mVal").innerHTML=hasNum?opts(["number"],false):`<option value="">No number column</option>`;
   $("#mCat").innerHTML=opts(["category","text"],true);
   $("#mCat2").innerHTML=opts(["category","text"],true);
+  $("#mAgg").querySelectorAll("option").forEach(o=>{ if(o.value!=="count") o.disabled=!hasNum; });
   $("#mDate").value=S.map.date; $("#mVal").value=S.map.val; $("#mCat").value=S.map.cat; $("#mCat2").value=S.map.cat2;
+  $("#mAgg").value=S.map.agg; $("#mCur").value=S.cur?"1":"0";
+  $("#mapHint").textContent=hasNum?"The builder picked these columns automatically from your file. Change any of them and every KPI, chart and finding rebuilds.":"Your file has no column of numbers, so the dashboard counts rows. Pick a Group by column to see counts per group.";
 }
-["#mDate","#mVal","#mCat","#mCat2"].forEach(id=>$(id).addEventListener("change",()=>{
-  S.map={date:$("#mDate").value,val:$("#mVal").value,cat:$("#mCat").value,cat2:$("#mCat2").value};
+["#mDate","#mVal","#mAgg","#mCat","#mCat2","#mCur"].forEach(id=>$(id).addEventListener("change",()=>{
+  S.map={date:$("#mDate").value,val:$("#mVal").value,agg:$("#mAgg").value,cat:$("#mCat").value,cat2:$("#mCat2").value};
+  if(!S.map.val) S.map.agg="count";
+  S.cur=$("#mCur").value==="1";
   rebuild();
 }));
 
 function rebuild(){
-  const {date,val,cat,cat2}=S.map;
-  S.recs=S.rows.map(r=>({d:date?toDate(r[date]):null,v:toNum(r[val]),c:cat?(r[cat]||"(blank)"):"",c2:cat2?(r[cat2]||"(blank)"):"",raw:r})).filter(x=>!isNaN(x.v));
+  const {date,val,cat,cat2,agg}=S.map, useVal=agg!=="count";
+  S.recs=S.rows.map((r,i)=>({i,d:date?toDate(r[date]):null,v:useVal?toNum(r[val]):1,c:cat?(String(r[cat]??"").trim()||"(blank)"):"",c2:cat2?(String(r[cat2]??"").trim()||"(blank)"):"",raw:r})).filter(x=>!isNaN(x.v));
+  S.skipped=S.rows.length-S.recs.length;
   S.months=[...new Set(S.recs.filter(x=>x.d).map(x=>mKey(x.d)))].sort();
   const mo=S.months.map(k=>`<option value="${k}">${mLabel(k)}</option>`).join("");
   $("#fFrom").innerHTML=mo; $("#fTo").innerHTML=mo;
   $("#fFrom").value=S.months[0]||""; $("#fTo").value=S.months[S.months.length-1]||"";
-  $("#fFrom").disabled=$("#fTo").disabled=!S.months.length;
-  const catOpts=(k,label)=>`<option value="">All</option>`+[...new Set(S.recs.map(x=>x[k]))].sort().map(v=>`<option>${esc(v)}</option>`).join("");
-  $("#fCatL").textContent=cat||"Filter"; $("#fCat").innerHTML=cat?catOpts("c",cat):""; $("#fCat").parentElement.style.display=cat?"":"none";
-  $("#fCat2L").textContent=cat2||"Filter"; $("#fCat2").innerHTML=cat2?catOpts("c2",cat2):""; $("#fCat2").parentElement.style.display=cat2?"":"none";
+  $("#fFrom").parentElement.style.display=$("#fTo").parentElement.style.display=S.months.length?"":"none";
+  const catOpts=k=>`<option value="">All</option>`+[...new Set(S.recs.map(x=>x[k]))].sort().map(v=>`<option>${esc(v)}</option>`).join("");
+  $("#fCatL").textContent=cat||"Filter"; $("#fCat").innerHTML=cat?catOpts("c"):""; $("#fCat").parentElement.style.display=cat?"":"none";
+  $("#fCat2L").textContent=cat2||"Filter"; $("#fCat2").innerHTML=cat2?catOpts("c2"):""; $("#fCat2").parentElement.style.display=cat2?"":"none";
   S.f={from:$("#fFrom").value,to:$("#fTo").value,cat:"",cat2:""};
   $("#dsTitle").textContent=S.name;
   $("#dsMeta").textContent=`${inr.format(S.rows.length)} rows, ${Object.keys(S.rows[0]).length} columns`+(S.months.length?`, ${mLabel(S.months[0])} to ${mLabel(S.months[S.months.length-1])}`:"");
+  renderDataset();
+  render();
+}
+function setFilters(f){
+  Object.assign(S.f,f);
+  $("#fFrom").value=S.f.from; $("#fTo").value=S.f.to; $("#fCat").value=S.f.cat; $("#fCat2").value=S.f.cat2;
   render();
 }
 ["#fFrom","#fTo","#fCat","#fCat2"].forEach(id=>$(id).addEventListener("change",()=>{
@@ -705,6 +818,7 @@ function rebuild(){
   if(S.f.from&&S.f.to&&S.f.from>S.f.to){ $("#fTo").value=S.f.from; S.f.to=S.f.from; }
   render();
 }));
+$("#btnClear").onclick=()=>setFilters({from:S.months[0]||"",to:S.months[S.months.length-1]||"",cat:"",cat2:""});
 
 function filtered(){
   const {from,to,cat,cat2}=S.f;
@@ -716,48 +830,88 @@ function filtered(){
     return true;
   });
 }
+function aggr(list){
+  if(S.map.agg==="count") return list.length;
+  const s=list.reduce((a,b)=>a+b,0);
+  return S.map.agg==="avg"?(list.length?s/list.length:0):s;
+}
 function groupSum(recs,key){
-  const m=new Map(); recs.forEach(x=>m.set(x[key],(m.get(x[key])||0)+x.v));
-  return [...m.entries()].map(([k,v])=>({k,v})).sort((a,b)=>b.v-a.v);
+  const m=new Map(); recs.forEach(x=>{ if(!m.has(x[key])) m.set(x[key],[]); m.get(x[key]).push(x.v); });
+  return [...m.entries()].map(([k,l])=>({k,v:aggr(l),n:l.length})).sort((a,b)=>b.v-a.v);
 }
 function monthly(recs){
   const from=S.f.from||S.months[0], to=S.f.to||S.months[S.months.length-1];
   const keys=S.months.filter(k=>k>=from&&k<=to);
-  const m=new Map(keys.map(k=>[k,0]));
-  recs.forEach(x=>{ if(x.d){ const k=mKey(x.d); if(m.has(k)) m.set(k,m.get(k)+x.v);} });
-  return keys.map(k=>({k,label:mLabel(k),v:m.get(k)}));
+  const m=new Map(keys.map(k=>[k,[]]));
+  recs.forEach(x=>{ if(x.d){ const k=mKey(x.d); if(m.has(k)) m.get(k).push(x.v);} });
+  return keys.map(k=>({k,label:mLabel(k),v:aggr(m.get(k)),n:m.get(k).length}));
+}
+
+/* ---------- dataset view ---------- */
+function renderDataset(){
+  const src=S.src||{}, cols=Object.keys(S.rows[0]), {date,val,cat,cat2,agg}=S.map;
+  const kb=src.size?` · ${src.size>=1048576?(src.size/1048576).toFixed(1)+" MB":Math.max(1,Math.round(src.size/1024))+" KB"}`:"";
+  $("#dsSource").innerHTML=(src.example?`<span class="ds-tag example">Example dataset</span>`:`<span class="ds-tag">Uploaded file</span>`)+
+    ` <b>${esc(src.fileName||S.name)}</b><span>${inr.format(S.rows.length)} rows × ${cols.length} columns${kb}${src.sheet?` · sheet “${esc(src.sheet)}”`:""}</span>`+
+    (src.example?`<span>Generated in your browser for practice. No real business data.</span>`:`<span>Read in this browser at ${esc(src.at||"")}. Nothing was sent to a server.</span>`);
+  const typeName={date:"Date",number:"Number",category:"Category",text:"Text",empty:"Empty"};
+  const use=c=>{
+    const u=[];
+    if(c===val&&agg!=="count") u.push(`Value: KPIs and every chart (${agg==="avg"?"average":"sum"})`);
+    if(c===date) u.push("Months: trend chart and month filter");
+    if(c===cat) u.push("Group by: first bar chart and filter");
+    if(c===cat2) u.push("Then by: second bar chart and filter");
+    return u.length?u.map(x=>`<span class="use">${x}</span>`).join(" "):`<span class="muted">Not used, pick it in step 2</span>`;
+  };
+  $("#colTable").innerHTML=`<thead><tr><th scope="col">Column</th><th scope="col">Read as</th><th scope="col">Examples and cleaning</th><th scope="col">Used for</th></tr></thead><tbody>`+
+    S.prof.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td class="t">${typeName[p.type]}</td><td><span class="ex">${p.examples.map(esc).join(", ")||"–"}</span>${p.fix.map(f=>`<span class="fix">${esc(f)}</span>`).join("")}</td><td>${use(p.name)}</td></tr>`).join("")+"</tbody>";
+  const raw=S.rows.slice(0,8);
+  $("#rawTable").innerHTML=`<thead><tr><th class="num" scope="col">Row</th>${cols.map(c=>`<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
+    raw.map((r,i)=>`<tr><td class="num">${r._row||i+2}</td>${cols.map(c=>`<td>${esc(r[c]??"")}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  const nums=S.prof.filter(p=>p.type==="number");
+  $("#statTable").innerHTML=nums.length?`<thead><tr><th scope="col">Column</th><th class="num" scope="col">Values</th><th class="num" scope="col">Sum</th><th class="num" scope="col">Average</th><th class="num" scope="col">Min</th><th class="num" scope="col">Max</th></tr></thead><tbody>`+
+    nums.map(p=>`<tr><td>${esc(p.name)}</td><td class="num">${inr.format(p.stats.n)}</td><td class="num">${nfmt(p.stats.sum)}</td><td class="num">${nfmt(p.stats.n?p.stats.sum/p.stats.n:0)}</td><td class="num">${nfmt(p.stats.min)}</td><td class="num">${nfmt(p.stats.max)}</td></tr>`).join("")+"</tbody>"
+    :`<tbody><tr><td class="muted">This file has no number columns. The dashboard counts rows instead.</td></tr></tbody>`;
+  $("#dsSkip").textContent=S.skipped?`${inr.format(S.recs.length)} of ${inr.format(S.rows.length)} rows are used. ${inr.format(S.skipped)} rows were left out because “${S.map.val}” was blank or not a number.`:`All ${inr.format(S.rows.length)} rows are used in the dashboard.`;
 }
 
 /* ---------- render ---------- */
 function render(){
-  const recs=filtered(), cur=S.cur, {val,cat,cat2,date}=S.map;
+  const recs=filtered(), cur=curOn(), {val,cat,cat2,date,agg}=S.map;
   $("#rowsShown").textContent=`Showing ${inr.format(recs.length)} of ${inr.format(S.recs.length)} rows`;
-  const total=recs.reduce((s,x)=>s+x.v,0);
+  const total=aggr(recs.map(x=>x.v));
   const mon=date?monthly(recs):[];
-  const active=mon.filter(m=>m.v!==0);
-  const avg=active.length?total/active.length:0;
+  const active=mon.filter(m=>m.n>0);
+  const perMonth=active.length?(agg==="avg"?aggr(recs.filter(x=>x.d).map(x=>x.v)):active.reduce((s,m)=>s+m.v,0)/active.length):0;
   let change=null;
   if(mon.length>=2){ const a=mon[mon.length-1].v,b=mon[mon.length-2].v; if(b) change={a,b,r:(a-b)/Math.abs(b),la:mon[mon.length-1].label,lb:mon[mon.length-2].label}; }
   const g1=cat?groupSum(recs,"c"):[], g2=cat2?groupSum(recs,"c2"):[];
-  const top=g1[0];
+  const top=g1[0], M=measureFrom(), share=agg!=="avg";
 
   const k=[];
-  k.push(kpi("Total "+val.toLowerCase().replace(/\s*\((₹|rs\.?|inr)\)/i,""),money(total,cur),`${inr.format(recs.length)} entries`));
-  k.push(kpi("Average per month",date?money(avg,cur):"Not available",date?`across ${active.length} month${active.length===1?"":"s"}`:"Choose a date column"));
-  k.push(change?kpi(`${change.la} vs ${change.lb}`,`<span class="${change.r>=0?"up":"down"}">${change.r>=0?"▲":"▼"} ${Math.abs(change.r*100).toFixed(1)}%</span>`,`${money(change.a,cur)} vs ${money(change.b,cur)}`):kpi("Month-on-month change","Not available","Needs two or more months"));
-  k.push(top?kpi("Largest "+cat.toLowerCase(),esc(top.k),`${money(top.v,cur)}, ${total?Math.round(top.v/total*100):0}% of total`):kpi("Largest group","None","Choose a group column"));
+  k.push(kpi(measureLabel(),money(total,cur),`${inr.format(recs.length)} rows`,`${M}, ${inr.format(recs.length)} rows`));
+  if(date) k.push(kpi(agg==="avg"?"Average per month":(agg==="count"?"Rows per month":"Average per month"),money(perMonth,cur),`across ${active.length} month${active.length===1?"":"s"}`,`${M} ÷ months in “${esc(date)}”`));
+  else { const vals=recs.map(x=>x.v), [mn,mx]=minMax(vals); k.push(agg==="count"?kpi("Columns in file",inr.format(Object.keys(S.rows[0]).length),"no date column found","Choose a date column in step 2 for trends"):kpi(`Highest single ${cleanName(val).toLowerCase()}`,recs.length?money(mx,cur):"–",recs.length?`lowest ${money(mn,cur)}`:"",`MAX and MIN of “${esc(val)}”`)); }
+  k.push(change?kpi(`${change.la} vs ${change.lb}`,`<span class="${change.r>=0?"up":"down"}">${change.r>=0?"▲":"▼"} ${Math.abs(change.r*100).toFixed(1)}%</span>`,`${money(change.a,cur)} vs ${money(change.b,cur)}`,`Last two months in “${esc(date)}”`):kpi("Month-on-month change","Not available",date?"Needs two or more months":"Needs a date column",date?`From “${esc(date)}”`:"Choose a date column in step 2"));
+  k.push(top?kpi((agg==="avg"?"Highest average, by ":"Largest ")+cat.toLowerCase(),esc(top.k),`${money(top.v,cur)}${share&&total?`, ${Math.round(top.v/total*100)}% of total`:""}`,`${M} grouped by “${esc(cat)}”`):kpi("Largest group","None","Choose a Group by column","Pick a column in step 2"));
   $("#kpis").innerHTML=k.join("");
 
-  $("#tTrend").textContent=`Monthly ${val.replace(/\s*\(₹\)/,"").toLowerCase()}`;
-  if(date&&mon.length) lineChart($("#cTrend"),mon,cur); else $("#cTrend").innerHTML=`<p class="muted" style="padding:40px 0">Choose a date column above to see the monthly trend.</p>`;
+  const vlabel=agg==="count"?"rows":cleanName(val).toLowerCase();
+  $("#tTrend").textContent=`Monthly ${agg==="avg"?"average "+vlabel:vlabel}`;
+  if(date&&mon.length){ lineChart($("#cTrend"),mon,cur,kk=>{ setFilters({from:kk,to:kk}); toast(`Filtered to ${mLabel(kk)}. The table at the bottom shows its rows.`); });
+    $("#bTrend").innerHTML=`Built from <b>${esc(date)}</b> grouped by month × <b>${M}</b>. Click a point to see only that month.`; }
+  else { $("#cTrend").innerHTML=`<p class="muted" style="padding:40px 0">No date column is selected. Choose one in step 2 to see the monthly trend.</p>`; $("#bTrend").innerHTML=""; }
+  const pick=(key,label)=>kk=>{ setFilters({[key]:kk}); const n=filtered().length; toast(`Showing only ${label} “${kk}”: ${inr.format(n)} rows. See them in the table at the bottom.`); };
   $("#tCat").textContent=cat?`By ${cat.toLowerCase()}`:"By category";
-  $("#sCat").textContent=g1.length?`${g1.length} groups`:"";
-  if(cat) barChart($("#cCat"),g1,total,cur); else $("#cCat").innerHTML=`<p class="muted">Choose a "Group by" column above.</p>`;
+  $("#sCat").textContent=g1.length?`${g1.length} group${g1.length===1?"":"s"}`:"";
+  if(cat){ barChart($("#cCat"),g1,total,cur,share,pick("cat",cat)); $("#bCat").innerHTML=`Built from <b>${esc(cat)}</b> × <b>${M}</b>. Click a bar to filter.`; }
+  else { $("#cCat").innerHTML=`<p class="muted">Choose a "Group by" column in step 2.</p>`; $("#bCat").innerHTML=""; }
   $("#tCat2").textContent=cat2?`By ${cat2.toLowerCase()}`:"By second group";
-  $("#sCat2").textContent=g2.length?`${g2.length} groups`:"";
-  if(cat2) barChart($("#cCat2"),g2,total,cur); else $("#cCat2").innerHTML=`<p class="muted">Choose a "Then by" column above.</p>`;
+  $("#sCat2").textContent=g2.length?`${g2.length} group${g2.length===1?"":"s"}`:"";
+  if(cat2){ barChart($("#cCat2"),g2,total,cur,share,pick("cat2",cat2)); $("#bCat2").innerHTML=`Built from <b>${esc(cat2)}</b> × <b>${M}</b>. Click a bar to filter.`; }
+  else { $("#cCat2").innerHTML=`<p class="muted">Choose a "Then by" column in step 2.</p>`; $("#bCat2").innerHTML=""; }
 
-  const ins=insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change,avg});
+  const ins=insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change});
   $("#insightList").innerHTML=ins.map(t=>`<li>${t}</li>`).join("");
   S.lastInsights=ins.map(t=>t.replace(/<[^>]+>/g,""));
   $("#aiOut").textContent="";
@@ -765,11 +919,11 @@ function render(){
   excelSteps();
   table(recs);
 }
-function kpi(l,v,s){ return `<div class="kpi"><div class="label">${esc(l)}</div><div class="value">${v}</div><div class="sub">${s}</div></div>`; }
+function kpi(l,v,s,from){ return `<div class="kpi"><div class="label">${esc(l)}</div><div class="value">${v}</div><div class="sub">${s}</div>${from?`<div class="from">${from}</div>`:""}</div>`; }
 
 /* ---------- charts ---------- */
 function niceMax(v){ if(v<=0) return 1; const p=Math.pow(10,Math.floor(Math.log10(v))); const n=v/p; return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p; }
-function lineChart(el,data,cur){
+function lineChart(el,data,cur,onPick){
   const W=640,H=330,L=58,R=14,T=14,B=30, iw=W-L-R, ih=H-T-B;
   const minV=Math.min(0,...data.map(d=>d.v)), max=niceMax(Math.max(...data.map(d=>d.v)));
   const y=v=>T+ih-(v-minV)/(max-minV)*ih;
@@ -780,37 +934,37 @@ function lineChart(el,data,cur){
   data.forEach((d,i)=>{ if(i%step===0) g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${d.label}</text>`; });
   const path=data.map((d,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(d.v).toFixed(1)).join("");
   const area=path+`L${x(data.length-1)},${y(minV)}L${x(0)},${y(minV)}Z`;
-  const pts=data.map((d,i)=>`<circle cx="${x(i)}" cy="${y(d.v)}" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/>`).join("");
+  const pts=data.map((d,i)=>`<circle class="pt" cx="${x(i)}" cy="${y(d.v)}" r="4" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2"/>`).join("");
   const maxI=data.reduce((b,d,i)=>d.v>data[b].v?i:b,0);
   const lab=`<text class="val" x="${x(maxI)}" y="${y(data[maxI].v)-12}" text-anchor="middle">${moneyShort(data[maxI].v,cur)}</text>`;
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of monthly totals">${g}
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of monthly values">${g}
     <path d="${area}" fill="var(--series-1)" opacity=".08"/>
     <path d="${path}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
     ${pts}${lab}
-    <line id="xh" y1="${T}" y2="${T+ih}" stroke="var(--ink-3)" stroke-dasharray="3 3" opacity="0"/>
-    <rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" id="hit"/></svg><div class="tip"></div>`;
-  const svg=el.querySelector("svg"), tip=el.querySelector(".tip"), xh=el.querySelector("#xh");
+    <line class="xh" y1="${T}" y2="${T+ih}" stroke="var(--ink-3)" stroke-dasharray="3 3" opacity="0"/>
+    <rect x="${L}" y="${T}" width="${iw}" height="${ih}" fill="transparent" style="cursor:pointer"/></svg><div class="tip"></div>`;
+  const svg=el.querySelector("svg"), tip=el.querySelector(".tip"), xh=el.querySelector(".xh");
+  const idx=e=>{ const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width; return Math.max(0,Math.min(data.length-1,Math.round((px-L)/(data.length===1?1:iw/(data.length-1))))); };
   const move=e=>{
-    const r=svg.getBoundingClientRect(), px=(e.clientX-r.left)*W/r.width;
-    const i=Math.max(0,Math.min(data.length-1,Math.round((px-L)/(data.length===1?1:iw/(data.length-1)))));
-    const d=data[i], prev=data[i-1];
+    const r=svg.getBoundingClientRect(), i=idx(e), d=data[i], prev=data[i-1];
     xh.setAttribute("x1",x(i)); xh.setAttribute("x2",x(i)); xh.setAttribute("opacity",1);
-    tip.innerHTML=`<b>${d.label}</b><br>${money(d.v,cur)}`+(prev&&prev.v?`<br>${pct((d.v-prev.v)/Math.abs(prev.v))} vs ${prev.label}`:"");
+    tip.innerHTML=`<b>${d.label}</b><br>${money(d.v,cur)} from ${inr.format(d.n)} rows`+(prev&&prev.v?`<br>${pct((d.v-prev.v)/Math.abs(prev.v))} vs ${prev.label}`:"")+(onPick&&data.length>1?`<br><i>Click to filter</i>`:"");
     tip.style.left=(x(i)/W*r.width)+"px"; tip.style.top=(y(d.v)/H*r.height)+"px"; tip.style.opacity=1;
   };
   svg.addEventListener("mousemove",move);
   svg.addEventListener("mouseleave",()=>{tip.style.opacity=0;xh.setAttribute("opacity",0);});
+  if(onPick&&data.length>1) svg.addEventListener("click",e=>onPick(data[idx(e)].k));
 }
-function barChart(el,data,total,cur){
+function barChart(el,data,total,cur,share,onPick){
   let rows=data.slice();
-  if(rows.length>8){ const rest=rows.slice(7).reduce((s,d)=>s+d.v,0); rows=rows.slice(0,7).concat([{k:`Other (${data.length-7})`,v:rest}]); }
+  if(rows.length>8){ const rest=rows.slice(7); rows=rows.slice(0,7).concat([{k:`Other (${data.length-7})`,v:S.map.agg==="avg"?null:rest.reduce((s,d)=>s+d.v,0),n:rest.reduce((s,d)=>s+d.n,0),other:true}]); if(rows[7].v===null) rows.pop(); }
   const W=460, rowH=34, T=4, labW=Math.min(170,Math.max(...rows.map(d=>String(d.k).length))*7+10), valW=92, H=T+rows.length*rowH;
   const iw=W-labW-valW, max=Math.max(...rows.map(d=>Math.abs(d.v)))||1;
   let s="";
   rows.forEach((d,i)=>{
     const yy=T+i*rowH, w=Math.max(2,Math.abs(d.v)/max*iw), name=String(d.k);
     const nm=name.length>24?name.slice(0,23)+"…":name;
-    s+=`<g class="bar" data-i="${i}"><rect x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>
+    s+=`<g class="bar" data-i="${i}" ${d.other?'style="cursor:default"':""}><rect x="0" y="${yy}" width="${W}" height="${rowH}" fill="transparent"/>
       <text x="${labW-10}" y="${yy+rowH/2+4}" text-anchor="end">${esc(nm)}</text>
       <path d="M${labW},${yy+8} h${w-4} a4,4 0 0 1 4,4 v${rowH-24} a4,4 0 0 1 -4,4 h-${w-4} z" fill="var(--series-1)"/>
       <text class="val" x="${labW+w+8}" y="${yy+rowH/2+4}">${moneyShort(d.v,cur)}</text></g>`;
@@ -818,36 +972,39 @@ function barChart(el,data,total,cur){
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart">${s}</svg><div class="tip"></div>`;
   const svg=el.querySelector("svg"), tip=el.querySelector(".tip");
   svg.querySelectorAll(".bar").forEach(b=>{
+    const d=rows[+b.dataset.i];
     b.addEventListener("mouseenter",()=>{
-      const d=rows[+b.dataset.i], r=svg.getBoundingClientRect(), yy=T+(+b.dataset.i)*rowH;
-      tip.innerHTML=`<b>${esc(d.k)}</b><br>${money(d.v,cur)}, ${total?(d.v/total*100).toFixed(1):0}% of total`;
+      const r=svg.getBoundingClientRect(), yy=T+(+b.dataset.i)*rowH;
+      tip.innerHTML=`<b>${esc(d.k)}</b><br>${money(d.v,cur)}${share&&total?`, ${(d.v/total*100).toFixed(1)}% of total`:""}<br>${inr.format(d.n)} rows`+(onPick&&!d.other?`<br><i>Click to filter</i>`:"");
       tip.style.left=((labW+Math.abs(d.v)/max*iw/2)/W*r.width)+"px"; tip.style.top=(yy/H*r.height+6)+"px"; tip.style.opacity=1;
       b.querySelector("path").setAttribute("opacity",.8);
     });
     b.addEventListener("mouseleave",()=>{tip.style.opacity=0;b.querySelector("path").setAttribute("opacity",1);});
+    if(onPick&&!d.other) b.addEventListener("click",()=>onPick(d.k));
   });
 }
 
 /* ---------- auto-insights (rule-based, runs locally) ---------- */
 function insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change}){
-  const out=[]; if(!recs.length) return ["No rows match these filters. Widen the month range or clear a filter."];
-  const vname=val.replace(/\s*\(₹\)/,"").toLowerCase();
+  const out=[]; if(!recs.length) return ["No rows match these filters. Click Clear filters."];
+  const agg=S.map.agg, vname=agg==="count"?"rows":cleanName(val).toLowerCase(), share=agg!=="avg";
+  const what=agg==="avg"?`average ${vname}`:vname;
   if(mon.length>=2){
     const hi=mon.reduce((a,b)=>b.v>a.v?b:a), lo=mon.reduce((a,b)=>b.v<a.v?b:a);
     out.push(`<b>${hi.label}</b> was the highest month at ${money(hi.v,cur)}; <b>${lo.label}</b> was the lowest at ${money(lo.v,cur)}.`);
     if(mon.length>=6){
       const h=Math.floor(mon.length/2), a=mon.slice(0,h).reduce((s,m)=>s+m.v,0)/h, b=mon.slice(-h).reduce((s,m)=>s+m.v,0)/h;
-      if(a) out.push(`Monthly ${vname} in the second half of the period averaged ${money(b,cur)}, ${b>=a?"up":"down"} <b>${Math.abs((b-a)/a*100).toFixed(0)}%</b> on the first half.`);
+      if(a) out.push(`Monthly ${what} in the second half of the period averaged ${money(b,cur)}, ${b>=a?"up":"down"} <b>${Math.abs((b-a)/a*100).toFixed(0)}%</b> on the first half.`);
     }
     const mean=mon.reduce((s,m)=>s+m.v,0)/mon.length, sd=Math.sqrt(mon.reduce((s,m)=>s+(m.v-mean)**2,0)/mon.length);
     const spikes=mon.filter(m=>sd&&(m.v-mean)/sd>1.5);
     if(spikes.length) out.push(`Unusual spike: ${spikes.map(m=>`<b>${m.label}</b> (${money(m.v,cur)})`).join(", ")} ran well above the monthly average of ${money(mean,cur)}. Worth checking what drove it.`);
   }
   if(g1.length>=2){
-    const share=total?g1[0].v/total:0, top3=g1.slice(0,3).reduce((s,g)=>s+g.v,0)/(total||1);
-    out.push(`<b>${esc(g1[0].k)}</b> is the largest ${cat.toLowerCase()} with ${Math.round(share*100)}% of the total${g1.length>3?`; the top three together make up ${Math.round(top3*100)}%`:""}.`);
-    // fastest growing group
-    if(mon.length>=4 && S.map.date){
+    if(share){ const sh=total?g1[0].v/total:0, top3=g1.slice(0,3).reduce((s,g)=>s+g.v,0)/(total||1);
+      out.push(`<b>${esc(g1[0].k)}</b> is the largest ${cat.toLowerCase()} with ${Math.round(sh*100)}% of the total${g1.length>3?`; the top three together make up ${Math.round(top3*100)}%`:""}.`); }
+    else out.push(`<b>${esc(g1[0].k)}</b> has the highest ${what} at ${money(g1[0].v,cur)}; <b>${esc(g1[g1.length-1].k)}</b> has the lowest at ${money(g1[g1.length-1].v,cur)}.`);
+    if(mon.length>=4 && S.map.date && agg!=="avg"){
       const h=Math.floor(mon.length/2), firstKeys=new Set(mon.slice(0,h).map(m=>m.k)), lastKeys=new Set(mon.slice(-h).map(m=>m.k));
       let best=null;
       g1.slice(0,8).forEach(g=>{
@@ -857,31 +1014,38 @@ function insights({recs,total,mon,g1,g2,cat,cat2,val,cur,change}){
       if(best&&Math.abs(best.r)>.05) out.push(`<b>${esc(best.k)}</b> grew fastest: ${pct(best.r)} from the first half of the period to the second.`);
     }
   }
-  if(g2.length>=2) out.push(`By ${cat2.toLowerCase()}, <b>${esc(g2[0].k)}</b> leads with ${money(g2[0].v,cur)} and <b>${esc(g2[g2.length-1].k)}</b> is smallest at ${money(g2[g2.length-1].v,cur)}.`);
-  // budget vs actual special case
+  if(g2.length>=2) out.push(`By ${cat2.toLowerCase()}, <b>${esc(g2[0].k)}</b> is highest at ${money(g2[0].v,cur)} and <b>${esc(g2[g2.length-1].k)}</b> is lowest at ${money(g2[g2.length-1].v,cur)}.`);
   const bcol=S.prof.find(p=>p.type==="number"&&/budget/i.test(p.name)&&p.name!==val);
-  if(bcol&&/actual|spend/i.test(val)){
+  if(bcol&&agg==="sum"&&/actual|spend/i.test(val)){
     const b=filtered().reduce((s,x)=>s+(toNum(x.raw[bcol.name])||0),0);
     if(b) out.unshift(`Spending is ${total>b?"<b>over</b>":"<b>under</b>"} budget by ${money(Math.abs(total-b),cur)} (${pct((total-b)/b)} against a budget of ${money(b,cur)}).`);
   }
   if(change&&Math.abs(change.r)>.15) out.push(`${change.la} moved ${pct(change.r)} compared with ${change.lb}. A swing this size usually has a specific cause, such as a festival, a price change or a one-off bill.`);
+  if(out.length<3&&agg!=="count"){
+    const best=recs.reduce((a,b)=>b.v>a.v?b:a), avg=recs.reduce((s,x)=>s+x.v,0)/recs.length;
+    out.push(`The highest single ${vname} is ${money(best.v,cur)} (row ${best.raw._row||best.i+2}${cat?`, ${esc(best.c)}`:""}); the average across ${inr.format(recs.length)} rows is ${money(avg,cur)}.`);
+  }
+  if(out.length<2&&agg==="count") out.push(`The file has ${inr.format(recs.length)} rows. Pick a Group by column in step 2 to compare groups.`);
   return out.slice(0,6);
 }
 
 /* ---------- excel helper ---------- */
 function colLetter(name){ const i=Object.keys(S.rows[0]).indexOf(name); let s="",n=i+1; while(n>0){const m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26);} return s; }
 function excelSteps(){
-  const {date,val,cat,cat2}=S.map, V=colLetter(val), last=S.rows.length+1;
+  const {date,val,cat,agg}=S.map, first=S.rows[0]._row||2, last=S.rows[S.rows.length-1]._row||S.rows.length+1, cnt=agg==="count";
+  const V=cnt?colLetter(Object.keys(S.rows[0])[0]):colLetter(val);
+  const F={sum:"SUM",avg:"AVERAGE",count:"COUNTA"}[agg], FI={sum:"SUMIFS",avg:"AVERAGEIFS",count:"COUNTIFS"}[agg];
+  const ifs=(crit)=>cnt?`=COUNTIFS(${crit})`:`=${FI}(${V}:${V}, ${crit})`;
   const steps=[];
-  steps.push(`Total ${esc(val)}:<code class="f">=SUM(${V}2:${V}${last})</code>`);
+  steps.push(`${esc(measureLabel())}:<code class="f">=${F}(${V}${first}:${V}${last})</code>`);
   if(cat){ const C=colLetter(cat), ex=S.f.cat||(groupSum(S.recs,"c")[0]||{}).k||"Value";
-    steps.push(`Total for one ${esc(cat.toLowerCase())}:<code class="f">=SUMIFS(${V}:${V}, ${C}:${C}, "${esc(ex)}")</code>`);
-    steps.push(`Share of total (format as %):<code class="f">=SUMIFS(${V}:${V}, ${C}:${C}, "${esc(ex)}") / SUM(${V}:${V})</code>`); }
+    steps.push(`For one ${esc(cat.toLowerCase())}:<code class="f">${ifs(`${C}:${C}, "${esc(ex)}"`)}</code>`);
+    if(agg!=="avg") steps.push(`Share of total (format as %):<code class="f">${ifs(`${C}:${C}, "${esc(ex)}"`).slice(1).replace(/^/,"=")} / ${F}(${V}${first}:${V}${last})</code>`); }
   if(date){ const D=colLetter(date), mk=S.f.to||S.months[S.months.length-1]||"2026-03";
     const [y,m]=mk.split("-");
-    steps.push(`Total for one month:<code class="f">=SUMIFS(${V}:${V}, ${D}:${D}, "&gt;="&amp;DATE(${y},${+m},1), ${D}:${D}, "&lt;"&amp;EDATE(DATE(${y},${+m},1),1))</code>`); }
-  steps.push(`Build the same view as a PivotTable: Insert &gt; PivotTable, put <b>${esc(cat||"your group column")}</b> in Rows${date?`, <b>${esc(date)}</b> in Columns (group by Months)`:""} and <b>${esc(val)}</b> in Values.`);
-  steps.push(`Ask an AI assistant to check your work: <i>"Explain what this SUMIFS formula does and test it on three rows of my data."</i> Always compare its answer with the totals here.`);
+    steps.push(`For one month:<code class="f">${ifs(`${D}:${D}, "&gt;="&amp;DATE(${y},${+m},1), ${D}:${D}, "&lt;"&amp;EDATE(DATE(${y},${+m},1),1)`)}</code>`); }
+  steps.push(`Build the same view as a PivotTable: Insert &gt; PivotTable, put <b>${esc(cat||"your group column")}</b> in Rows${date?`, <b>${esc(date)}</b> in Columns (group by Months)`:""} and <b>${cnt?"any column (Count)":esc(val)+(agg==="avg"?" (Average)":" (Sum)")}</b> in Values.`);
+  steps.push(`Ask an AI assistant to check your work: <i>"Explain what this formula does and test it on three rows of my data."</i> Always compare its answer with the totals here.`);
   $("#excelSteps").innerHTML=steps.map(s=>`<li>${s}</li>`).join("");
 }
 
@@ -889,36 +1053,40 @@ function excelSteps(){
 function table(recs){
   const cols=Object.keys(S.rows[0]), shown=recs.slice(0,100);
   const isNum=c=>(S.prof.find(p=>p.name===c)||{}).type==="number";
-  $("#table").innerHTML=`<thead><tr>${cols.map(c=>`<th class="${isNum(c)?"num":""}" scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
-    shown.map(x=>`<tr>${cols.map(c=>`<td class="${isNum(c)?"num":""}">${isNum(c)&&!isNaN(toNum(x.raw[c]))?inr.format(toNum(x.raw[c])):esc(x.raw[c])}</td>`).join("")}</tr>`).join("")+"</tbody>";
-  $("#tableNote").textContent=recs.length>100?`First 100 of ${inr.format(recs.length)} filtered rows.`:`${recs.length} filtered rows.`;
+  const hl=c=>[S.map.val,S.map.date,S.map.cat,S.map.cat2].includes(c)?' style="color:var(--brand);font-weight:600"':"";
+  $("#table").innerHTML=`<thead><tr><th class="num" scope="col">Row</th>${cols.map(c=>`<th class="${isNum(c)?"num":""}" scope="col"${hl(c)}>${esc(c)}</th>`).join("")}</tr></thead><tbody>`+
+    shown.map(x=>`<tr><td class="num">${x.raw._row||x.i+2}</td>${cols.map(c=>`<td class="${isNum(c)?"num":""}">${isNum(c)&&!isNaN(toNum(x.raw[c]))?nfmt(toNum(x.raw[c])):esc(x.raw[c]??"")}</td>`).join("")}</tr>`).join("")+"</tbody>";
+  $("#tableNote").textContent=(recs.length>100?`First 100 of ${inr.format(recs.length)} rows that match the filters.`:`${inr.format(recs.length)} rows match the filters.`)+" Highlighted columns are the ones the dashboard uses. Row numbers match your file.";
 }
 
 /* ---------- actions ---------- */
 $("#btnPrint").onclick=()=>window.print();
-$("#btnNew").onclick=()=>{ $("#dash").style.display="none"; $("#intro").style.display=""; $("#file").value=""; window.scrollTo(0,0); };
+const openUpload=()=>{ $("#dash").style.display="none"; $("#intro").style.display=""; $("#file").value=""; window.scrollTo(0,0); $("#file").click(); };
+$("#btnNew").onclick=openUpload;
+$("#btnUpload2").onclick=openUpload;
 $("#btnCsv").onclick=()=>{
-  const recs=filtered(), lines=[["Section","Group","Total"]];
-  if(S.map.date) monthly(recs).forEach(m=>lines.push(["Month",m.label,Math.round(m.v)]));
-  if(S.map.cat) groupSum(recs,"c").forEach(g=>lines.push([S.map.cat,g.k,Math.round(g.v)]));
-  if(S.map.cat2) groupSum(recs,"c2").forEach(g=>lines.push([S.map.cat2,g.k,Math.round(g.v)]));
-  const csv=lines.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-  window.CA.saveFile((S.name||"dashboard").replace(/[^\w-]+/g,"_")+"_summary.csv",csv,"text/csv");
+  const recs=filtered(), lines=[["Section","Group",measureLabel()]];
+  if(S.map.date) monthly(recs).forEach(m=>lines.push(["Month",m.label,Math.round(m.v*100)/100]));
+  if(S.map.cat) groupSum(recs,"c").forEach(g=>lines.push([S.map.cat,g.k,Math.round(g.v*100)/100]));
+  if(S.map.cat2) groupSum(recs,"c2").forEach(g=>lines.push([S.map.cat2,g.k,Math.round(g.v*100)/100]));
+  window.CA.saveFile((S.name||"dashboard").replace(/[^\w-]+/g,"_")+"_summary.csv",toCSV(lines),"text/csv");
 };
+const toCSV=lines=>lines.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
 
 /* optional AI summary using the user's own Gemini key (key is kept only in this page's memory) */
 $("#btnAi").onclick=async()=>{
   const out=$("#aiOut");
   const recs=filtered(), mon=S.map.date?monthly(recs):[];
-  const facts={dataset:S.name,amount_column:S.map.val,rows:recs.length,total:Math.round(recs.reduce((s,x)=>s+x.v,0)),
+  const facts={dataset:S.name,measure:measureLabel(),value_column:S.map.val||"(row count)",rows:recs.length,overall:Math.round(aggr(recs.map(x=>x.v))*100)/100,
     monthly:mon.map(m=>[m.label,Math.round(m.v)]),by_group:S.map.cat?groupSum(recs,"c").slice(0,10).map(g=>[g.k,Math.round(g.v)]):[],
     by_second_group:S.map.cat2?groupSum(recs,"c2").slice(0,10).map(g=>[g.k,Math.round(g.v)]):[],auto_insights:S.lastInsights};
-  const prompt="You are a finance tutor for B.Com students in India. Using ONLY these aggregated figures (amounts in Indian rupees), write a 5-bullet manager summary in plain English, then 2 questions the student should investigate. Do not invent numbers. Use plain text bullets starting with a dash, no markdown symbols.\n"+JSON.stringify(facts);
+  const prompt="You are a data tutor for B.Com students in India. Using ONLY these aggregated figures"+(curOn()?" (amounts in Indian rupees)":"")+", write a 5-bullet summary in plain English, then 2 questions the student should investigate. Do not invent numbers. Use plain text bullets starting with a dash, no markdown symbols.\n"+JSON.stringify(facts);
   out.textContent="Writing summary...";
   try{ await window.CA.ai(prompt,t=>{out.textContent=t;}); }
   catch(e){ out.textContent="AI summary unavailable: "+((e&&e.message)||"try again later")+" The auto-insights above are unaffected."; }
 };
-window.DB={loadSample(k){ if(SAMPLES[k]){ const d=SAMPLES[k](); load(d.name,d.rows,d.cur); } }};
+const openSample=k=>{ const d=SAMPLES[k](); load(d.name,d.rows,{example:true,fileName:d.name}); };
+window.DB={loadSample(k){ if(SAMPLES[k]) openSample(k); }};
 setTimeout(()=>{ if(window.CA&&window.CA.inClaude){ $("#btnPrint").style.display="none"; } if(window.CA&&window.CA.hasAI()){ $("#aiKey").style.display="none"; $("#btnAi").textContent="Write AI summary"; } },1500);
 
 /* ---------- file input ---------- */
@@ -930,27 +1098,56 @@ drop.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();file.cli
 drop.addEventListener("drop",e=>{ if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
 file.onchange=()=>{ if(file.files[0]) readFile(file.files[0]); };
 
+/* turn a grid of cells into rows: finds the header row even if there are title lines above it */
+function gridToRows(grid){
+  grid=grid.map(r=>r.map(v=>v instanceof Date?iso(v):v));
+  const filledCount=r=>r.filter(v=>v!=null&&String(v).trim()!=="").length;
+  const nonEmpty=grid.filter(r=>filledCount(r)>0);
+  if(nonEmpty.length<2) throw new Error("The file needs a header row and at least one row of data.");
+  const widest=Math.max(...nonEmpty.slice(0,30).map(filledCount));
+  let hi=grid.findIndex(r=>filledCount(r)>=Math.max(2,Math.ceil(widest*.6)));
+  if(hi<0) hi=grid.findIndex(r=>filledCount(r)>0);
+  const width=Math.max(...grid.slice(hi).map(r=>r.length));
+  const seen={}, head=[];
+  for(let i=0;i<width;i++){ let h=String(grid[hi][i]??"").trim()||("Column "+(i+1)); if(seen[h]){ seen[h]++; h=h+" ("+seen[h]+")"; } else seen[h]=1; head.push(h); }
+  const body=grid.slice(hi+1).map((r,j)=>{ r.__n=hi+j+2; return r; }).filter(r=>filledCount(r)>0);
+  if(!body.length) throw new Error("The file needs a header row and at least one row of data.");
+  const rows=body.map(r=>Object.fromEntries(head.map((h,i)=>[h,typeof r[i]==="string"?r[i].trim():(r[i]??"")])));
+  const keep=head.filter(h=>rows.some(r=>r[h]!==""&&r[h]!=null)||!/^Column \d+$/.test(h));
+  return rows.map((r,j)=>{ const o=Object.fromEntries(keep.map(h=>[h,r[h]])); Object.defineProperty(o,"_row",{value:body[j].__n,enumerable:false}); return o; });
+}
+const timeNow=()=>{ const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
 async function readFile(f){
   $("#err").textContent="";
   try{
     const name=f.name.replace(/\.[^.]+$/,"");
+    const meta={fileName:f.name,size:f.size,at:timeNow()};
     if(/\.xlsx?$/i.test(f.name)){
       if(!window.XLSX){ try{ await loadScript("vendor/xlsx.full.min.js"); }catch(_){ await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"); } }
       const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true});
-      const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:"",raw:true});
-      load(name,rows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,v instanceof Date?iso(v):v]))),true);
+      const sheets=wb.SheetNames.filter(n=>{ const ws=wb.Sheets[n]; return ws&&ws["!ref"]; });
+      const sheetRows=n=>gridToRows(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,defval:"",raw:true,blankrows:true}));
+      let first=sheets.find(n=>{ try{ return sheetRows(n).length>0; }catch(_){ return false; } })||sheets[0];
+      S.wbLoad=n=>load(name,sheetRows(n),Object.assign({},meta,{sheets,sheet:n}));
+      S.wbLoad(first);
     } else {
-      load(name,parseCSV(await f.text()),true);
+      load(name,gridToRows(parseCSV(await f.text())),meta);
     }
-  }catch(e){ $("#err").textContent="Couldn't read that file: "+e.message+" Try saving it as CSV."; }
+  }catch(e){ $("#err").textContent="Couldn't read that file: "+e.message+" Check that it has a header row, or save it as CSV and try again."; }
 }
+$("#dsSheet").addEventListener("change",()=>{ try{ S.wbLoad($("#dsSheet").value); }catch(e){ toast("That sheet couldn't be read: "+e.message); $("#dsSheet").value=S.src.sheet; } });
 function loadScript(src){ return new Promise((ok,bad)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>bad(new Error("The Excel reader didn't load (no internet?).")); document.head.appendChild(s); }); }
 
-document.querySelectorAll(".sample").forEach(b=>b.onclick=()=>{ const d=SAMPLES[b.dataset.sample](); load(d.name,d.rows,d.cur); });
+document.querySelectorAll(".sample").forEach(b=>b.onclick=()=>openSample(b.dataset.sample));
+document.querySelectorAll(".sample-dl").forEach(b=>b.onclick=async()=>{
+  const d=SAMPLES[b.dataset.dl](), cols=Object.keys(d.rows[0]);
+  const ok=await window.CA.saveFile(d.name.replace(/[^\w-]+/g,"_")+".csv",toCSV([cols,...d.rows.map(r=>cols.map(c=>r[c]))]),"text/csv");
+  if(ok!==false) toast("Saved. Now upload this CSV with the button above to see the same file become a dashboard.");
+});
 
 // allow deep-link for demos: ?sample=sales
 const qs=new URLSearchParams(location.search).get("sample");
-if(qs&&SAMPLES[qs]){ if(!location.hash) history.replaceState(null,"","#dashboard"); setTimeout(()=>{ const d=SAMPLES[qs](); load(d.name,d.rows,d.cur); },0); }
+if(qs&&SAMPLES[qs]){ if(!location.hash) history.replaceState(null,"","#dashboard"); setTimeout(()=>openSample(qs),0); }
 })();
 </script>
 <script>
@@ -1196,7 +1393,7 @@ async function saveFile(name, text, mime){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type:mime||"text/plain"})); a.download = name; a.click(); return true;
 }
 async function copy(text, done){ try { await navigator.clipboard.writeText(text); toast(done || "Copied"); } catch (e) { toast("Couldn’t copy. Select the text and copy it manually."); } }
-window.CA = {ai, saveFile, inClaude, hasAI: () => !!sampleNs,
+window.CA = {ai, saveFile, toast, inClaude, hasAI: () => !!sampleNs,
   onDashboard(){ S.dash = (S.dash||0) + 1; commit(); }};
 
 /* =============== ROUTER =============== */

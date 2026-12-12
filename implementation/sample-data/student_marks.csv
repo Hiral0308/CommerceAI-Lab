@@ -1,0 +1,241 @@
+Roll No,Student,Division,Subject,Marks
+1001,Student 1,A,Accountancy,51
+1001,Student 1,A,Economics,82
+1001,Student 1,A,Business Law,95
+1001,Student 1,A,Statistics,43
+1002,Student 2,C,Accountancy,36
+1002,Student 2,C,Economics,95
+1002,Student 2,C,Business Law,68
+1002,Student 2,C,Statistics,64
+1003,Student 3,A,Accountancy,95
+1003,Student 3,A,Economics,95
+1003,Student 3,A,Business Law,85
+1003,Student 3,A,Statistics,54
+1004,Student 4,A,Accountancy,54
+1004,Student 4,A,Economics,84
+1004,Student 4,A,Business Law,36
+1004,Student 4,A,Statistics,43
+1005,Student 5,A,Accountancy,40
+1005,Student 5,A,Economics,73
+1005,Student 5,A,Business Law,38
+1005,Student 5,A,Statistics,69
+1006,Student 6,B,Accountancy,84
+1006,Student 6,B,Economics,89
+1006,Student 6,B,Business Law,85
+1006,Student 6,B,Statistics,91
+1007,Student 7,A,Accountancy,81
+1007,Student 7,A,Economics,47
+1007,Student 7,A,Business Law,39
+1007,Student 7,A,Statistics,52
+1008,Student 8,B,Accountancy,62
+1008,Student 8,B,Economics,68
+1008,Student 8,B,Business Law,90
+1008,Student 8,B,Statistics,73
+1009,Student 9,B,Accountancy,84
+1009,Student 9,B,Economics,79
+1009,Student 9,B,Business Law,87
+1009,Student 9,B,Statistics,64
+1010,Student 10,B,Accountancy,38
+1010,Student 10,B,Economics,70
+1010,Student 10,B,Business Law,55
+1010,Student 10,B,Statistics,76
+1011,Student 11,C,Accountancy,48
+1011,Student 11,C,Economics,62
+1011,Student 11,C,Business Law,69
+1011,Student 11,C,Statistics,71
+1012,Student 12,A,Accountancy,43
+1012,Student 12,A,Economics,96
+1012,Student 12,A,Business Law,96
+1012,Student 12,A,Statistics,46
+1013,Student 13,B,Accountancy,43
+1013,Student 13,B,Economics,87
+1013,Student 13,B,Business Law,54
+1013,Student 13,B,Statistics,37
+1014,Student 14,B,Accountancy,89
+1014,Student 14,B,Economics,88
+1014,Student 14,B,Business Law,50
+1014,Student 14,B,Statistics,40
+1015,Student 15,C,Accountancy,40
+1015,Student 15,C,Economics,83
+1015,Student 15,C,Business Law,77
+1015,Student 15,C,Statistics,70
+1016,Student 16,C,Accountancy,65
+1016,Student 16,C,Economics,39
+1016,Student 16,C,Business Law,74
+1016,Student 16,C,Statistics,35
+1017,Student 17,A,Accountancy,48
+1017,Student 17,A,Economics,39
+1017,Student 17,A,Business Law,60
+1017,Student 17,A,Statistics,87
+1018,Student 18,B,Accountancy,68
+1018,Student 18,B,Economics,54
+1018,Student 18,B,Business Law,40
+1018,Student 18,B,Statistics,78
+1019,Student 19,B,Accountancy,81
+1019,Student 19,B,Economics,52
+1019,Student 19,B,Business Law,83
+1019,Student 19,B,Statistics,83
+1020,Student 20,B,Accountancy,84
+1020,Student 20,B,Economics,48
+1020,Student 20,B,Business Law,69
+1020,Student 20,B,Statistics,90
+1021,Student 21,C,Accountancy,65
+1021,Student 21,C,Economics,73
+1021,Student 21,C,Business Law,90
+1021,Student 21,C,Statistics,68
+1022,Student 22,C,Accountancy,73
+1022,Student 22,C,Economics,78
+1022,Student 22,C,Business Law,36
+1022,Student 22,C,Statistics,88
+1023,Student 23,C,Accountancy,75
+1023,Student 23,C,Economics,37
+1023,Student 23,C,Business Law,83
+1023,Student 23,C,Statistics,52
+1024,Student 24,A,Accountancy,77
+1024,Student 24,A,Economics,94
+1024,Student 24,A,Business Law,80
+1024,Student 24,A,Statistics,80
+1025,Student 25,C,Accountancy,70
+1025,Student 25,C,Economics,97
+1025,Student 25,C,Business Law,37
+1025,Student 25,C,Statistics,42
+1026,Student 26,C,Accountancy,37
+1026,Student 26,C,Economics,82
+1026,Student 26,C,Business Law,67
+1026,Student 26,C,Statistics,93
+1027,Student 27,B,Accountancy,75
+1027,Student 27,B,Economics,57
+1027,Student 27,B,Business Law,81
+1027,Student 27,B,Statistics,58
+1028,Student 28,B,Accountancy,82
+1028,Student 28,B,Economics,68
+1028,Student 28,B,Business Law,73
+1028,Student 28,B,Statistics,83
+1029,Student 29,A,Accountancy,38
+1029,Student 29,A,Economics,51
+1029,Student 29,A,Business Law,74
+1029,Student 29,A,Statistics,63
+1030,Student 30,C,Accountancy,69
+1030,Student 30,C,Economics,65
+1030,Student 30,C,Business Law,76
+1030,Student 30,C,Statistics,58
+1031,Student 31,C,Accountancy,90
+1031,Student 31,C,Economics,47
+1031,Student 31,C,Business Law,48
+1031,Student 31,C,Statistics,76
+1032,Student 32,B,Accountancy,63
+1032,Student 32,B,Economics,91
+1032,Student 32,B,Business Law,56
+1032,Student 32,B,Statistics,45
+1033,Student 33,B,Accountancy,62
+1033,Student 33,B,Economics,92
+1033,Student 33,B,Business Law,69
+1033,Student 33,B,Statistics,63
+1034,Student 34,A,Accountancy,39
+1034,Student 34,A,Economics,59
+1034,Student 34,A,Business Law,75
+1034,Student 34,A,Statistics,58
+1035,Student 35,B,Accountancy,78
+1035,Student 35,B,Economics,45
+1035,Student 35,B,Business Law,79
+1035,Student 35,B,Statistics,51
+1036,Student 36,B,Accountancy,72
+1036,Student 36,B,Economics,69
+1036,Student 36,B,Business Law,94
+1036,Student 36,B,Statistics,79
+1037,Student 37,C,Accountancy,88
+1037,Student 37,C,Economics,72
+1037,Student 37,C,Business Law,88
+1037,Student 37,C,Statistics,87
+1038,Student 38,A,Accountancy,87
+1038,Student 38,A,Economics,54
+1038,Student 38,A,Business Law,60
+1038,Student 38,A,Statistics,35
+1039,Student 39,B,Accountancy,90
+1039,Student 39,B,Economics,63
+1039,Student 39,B,Business Law,39
+1039,Student 39,B,Statistics,93
+1040,Student 40,C,Accountancy,71
+1040,Student 40,C,Economics,78
+1040,Student 40,C,Business Law,64
+1040,Student 40,C,Statistics,43
+1041,Student 41,C,Accountancy,71
+1041,Student 41,C,Economics,50
+1041,Student 41,C,Business Law,66
+1041,Student 41,C,Statistics,40
+1042,Student 42,A,Accountancy,60
+1042,Student 42,A,Economics,90
+1042,Student 42,A,Business Law,41
+1042,Student 42,A,Statistics,36
+1043,Student 43,B,Accountancy,50
+1043,Student 43,B,Economics,56
+1043,Student 43,B,Business Law,73
+1043,Student 43,B,Statistics,65
+1044,Student 44,C,Accountancy,37
+1044,Student 44,C,Economics,87
+1044,Student 44,C,Business Law,41
+1044,Student 44,C,Statistics,49
+1045,Student 45,B,Accountancy,51
+1045,Student 45,B,Economics,67
+1045,Student 45,B,Business Law,96
+1045,Student 45,B,Statistics,42
+1046,Student 46,B,Accountancy,63
+1046,Student 46,B,Economics,60
+1046,Student 46,B,Business Law,50
+1046,Student 46,B,Statistics,50
+1047,Student 47,A,Accountancy,65
+1047,Student 47,A,Economics,70
+1047,Student 47,A,Business Law,51
+1047,Student 47,A,Statistics,35
+1048,Student 48,B,Accountancy,86
+1048,Student 48,B,Economics,41
+1048,Student 48,B,Business Law,69
+1048,Student 48,B,Statistics,66
+1049,Student 49,B,Accountancy,89
+1049,Student 49,B,Economics,41
+1049,Student 49,B,Business Law,95
+1049,Student 49,B,Statistics,76
+1050,Student 50,A,Accountancy,42
+1050,Student 50,A,Economics,51
+1050,Student 50,A,Business Law,40
+1050,Student 50,A,Statistics,50
+1051,Student 51,A,Accountancy,43
+1051,Student 51,A,Economics,96
+1051,Student 51,A,Business Law,39
+1051,Student 51,A,Statistics,46
+1052,Student 52,C,Accountancy,97
+1052,Student 52,C,Economics,75
+1052,Student 52,C,Business Law,55
+1052,Student 52,C,Statistics,75
+1053,Student 53,A,Accountancy,79
+1053,Student 53,A,Economics,84
+1053,Student 53,A,Business Law,84
+1053,Student 53,A,Statistics,73
+1054,Student 54,B,Accountancy,68
+1054,Student 54,B,Economics,59
+1054,Student 54,B,Business Law,77
+1054,Student 54,B,Statistics,89
+1055,Student 55,A,Accountancy,51
+1055,Student 55,A,Economics,35
+1055,Student 55,A,Business Law,83
+1055,Student 55,A,Statistics,45
+1056,Student 56,C,Accountancy,57
+1056,Student 56,C,Economics,40
+1056,Student 56,C,Business Law,82
+1056,Student 56,C,Statistics,93
+1057,Student 57,C,Accountancy,83
+1057,Student 57,C,Economics,40
+1057,Student 57,C,Business Law,90
+1057,Student 57,C,Statistics,41
+1058,Student 58,B,Accountancy,98
+1058,Student 58,B,Economics,75
+1058,Student 58,B,Business Law,88
+1058,Student 58,B,Statistics,88
+1059,Student 59,B,Accountancy,37
+1059,Student 59,B,Economics,66
+1059,Student 59,B,Business Law,62
+1059,Student 59,B,Statistics,69
+1060,Student 60,C,Accountancy,44
+1060,Student 60,C,Economics,89
+1060,Student 60,C,Business Law,63
+1060,Student 60,C,Statistics,89
